@@ -72,7 +72,7 @@ export function ChatQuestion({
       aria-labelledby={`chat-q-${question.id}`}
     >
       <div className="flex items-start gap-2 sm:gap-3">
-        <RainbowCharacter animate={active} />
+        <RainbowCharacter animate={active} variant={variant} />
 
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <div className="flex items-start gap-2">
