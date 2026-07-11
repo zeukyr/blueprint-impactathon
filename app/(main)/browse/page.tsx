@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * Browse Events tab: filterable grid of community opportunities, sorted by
- * proximity once the user shares their location via the welcome popup.
+ * Browse Events tab: filterable grid of community opportunities, optionally
+ * sorted by proximity when the user chooses to set their location.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { getEvents } from "@/lib/data";
 import { EventCard } from "@/components/EventCard";
 import { EventFiltersPanel } from "@/components/EventFilters";
@@ -30,10 +30,6 @@ export default function BrowsePage() {
   const { location, setLocation } = useLocation();
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [showLocationModal, setShowLocationModal] = useState(false);
-
-  useEffect(() => {
-    if (!location) setShowLocationModal(true);
-  }, [location]);
 
   const filtered = useMemo(
     () => applyEventFilters(allEvents, filters),

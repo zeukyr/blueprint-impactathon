@@ -11,12 +11,13 @@ import { useRouter } from "next/navigation";
 import { getEvents, getQuestions } from "@/lib/data";
 import { recommendEvents } from "@/lib/scoring";
 import { EventCard } from "@/components/EventCard";
+import { EmailSignup } from "@/components/EmailSignup";
 import { RainbowCharacter } from "@/components/RainbowCharacter";
 import { useQuizState } from "@/hooks/useQuizState";
 
 export default function ResultsPage() {
   const router = useRouter();
-  const { answers, reset } = useQuizState();
+  const { answers, reset, quizCompleted } = useQuizState();
 
   const scored = useMemo(
     () => recommendEvents(getEvents(), getQuestions(), answers),
@@ -71,6 +72,10 @@ export default function ResultsPage() {
           </p>
         </div>
       </header>
+
+      {quizCompleted && (
+        <EmailSignup answers={answers} scored={scored} />
+      )}
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {scored.map((item) => (

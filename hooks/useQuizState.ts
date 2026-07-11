@@ -13,6 +13,7 @@ const HELPER_KEY = "bc.quiz.helper";
 const HELPER_NAME_KEY = "bc.quiz.helperName";
 const COMPLETED_KEY = "bc.quiz.completed";
 const STARTED_KEY = "bc.quiz.started";
+const EMAIL_SUBSCRIBED_KEY = "bc.quiz.emailSubscribed";
 
 interface QuizStateSnapshot {
   answers: QuizAnswers;
@@ -126,6 +127,7 @@ export function useQuizState() {
   const reset = useCallback(() => {
     window.sessionStorage.removeItem(ANSWERS_KEY);
     window.sessionStorage.removeItem(COMPLETED_KEY);
+    window.sessionStorage.removeItem(EMAIL_SUBSCRIBED_KEY);
     emit();
   }, []);
 
