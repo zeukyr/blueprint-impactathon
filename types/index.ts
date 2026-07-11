@@ -42,14 +42,25 @@ export interface Tags {
   attendance?: Attendance;
 }
 
+/** Accent color for chat-style option buttons. */
+export type OptionColor =
+  | "blue"
+  | "red"
+  | "orange"
+  | "pink"
+  | "purple"
+  | "green";
+
 /** One selectable answer inside a question. */
 export interface QuizOption {
   /** Stable id, unique within its question. */
   id: string;
-  /** Plain-language, visual-first label. */
+  /** Plain-language, visual-first label (keep to ~1–3 words). */
   label: string;
-  /** Optional emoji/icon shown on the card (visual-first design). */
+  /** Emoji/icon shown on the button (visual-first design). */
   icon?: string;
+  /** Border and text accent color. */
+  color?: OptionColor;
   /** Tags this answer contributes to a user's profile when chosen. */
   tags: Tags;
 }
@@ -57,8 +68,10 @@ export interface QuizOption {
 /** One quiz question with its answer options. */
 export interface Question {
   id: string;
-  /** The prompt, in plain language (also read aloud in audio mode). */
+  /** Short prompt in plain language (≤ ~5 words). */
   prompt: string;
+  /** Alternate wording when helper / caregiver mode is on. */
+  helperPrompt?: string;
   options: QuizOption[];
 }
 
@@ -82,8 +95,8 @@ export interface EventItem {
   imageUrl?: string;
 }
 
-/** The user's accumulated quiz selections, keyed by question id → option id. */
-export type QuizAnswers = Record<string, string>;
+/** The user's accumulated quiz selections, keyed by question id → option ids. */
+export type QuizAnswers = Record<string, string[]>;
 
 /** An event paired with its computed relevance score. */
 export interface ScoredEvent {

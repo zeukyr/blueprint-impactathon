@@ -24,20 +24,23 @@ export function answersToTags(
   };
 
   for (const question of questions) {
-    const chosenId = answers[question.id];
-    if (!chosenId) continue;
-    const option = question.options.find((o) => o.id === chosenId);
-    if (!option) continue;
+    const chosenIds = answers[question.id];
+    if (!chosenIds?.length) continue;
 
-    const t = option.tags;
-    if (t.interests) profile.interests!.push(...t.interests);
-    if (t.accessibilityFeatures)
-      profile.accessibilityFeatures!.push(...t.accessibilityFeatures);
-    // Single-value dimensions: last answer wins (later questions refine).
-    if (t.activityType) profile.activityType = t.activityType;
-    if (t.ageGroup) profile.ageGroup = t.ageGroup;
-    if (t.cost) profile.cost = t.cost;
-    if (t.attendance) profile.attendance = t.attendance;
+    for (const chosenId of chosenIds) {
+      const option = question.options.find((o) => o.id === chosenId);
+      if (!option) continue;
+
+      const t = option.tags;
+      if (t.interests) profile.interests!.push(...t.interests);
+      if (t.accessibilityFeatures)
+        profile.accessibilityFeatures!.push(...t.accessibilityFeatures);
+      // Single-value dimensions: last answer wins (later questions refine).
+      if (t.activityType) profile.activityType = t.activityType;
+      if (t.ageGroup) profile.ageGroup = t.ageGroup;
+      if (t.cost) profile.cost = t.cost;
+      if (t.attendance) profile.attendance = t.attendance;
+    }
   }
 
   // De-dupe the array dimensions.
@@ -115,7 +118,7 @@ export function recommendEvents(
   limit = 8
 ): ScoredEvent[] {
   const profile = answersToTags(questions, answers);
-  const hasAnswers = Object.keys(answers).length > 0;
+  const hasAnswers = Object.values(answers).some((ids) => ids.length > 0);
 
   const scored = events.map((event) => scoreEvent(event, profile));
 

@@ -1,151 +1,274 @@
 [
   {
-    "id": "activity",
-    "prompt": "What sounds like a good time to you?",
+    "id": "fun",
+    "prompt": "What sounds fun?",
+    "helperPrompt": "What do they enjoy?",
     "options": [
       {
-        "id": "outside",
-        "label": "Being outside",
-        "icon": "🌳",
-        "tags": { "activityType": "outdoor", "interests": ["nature", "walking"] }
+        "id": "food",
+        "label": "Food",
+        "icon": "🍞",
+        "color": "orange",
+        "tags": { "activityType": "food", "interests": ["food", "cooking"] }
       },
       {
-        "id": "making",
-        "label": "Making art or crafts",
-        "icon": "🎨",
-        "tags": { "activityType": "arts", "interests": ["art", "crafts"] }
-      },
-      {
-        "id": "moving",
-        "label": "Playing sports or moving",
-        "icon": "⚽",
-        "tags": { "activityType": "sports", "interests": ["fitness", "sports"] }
+        "id": "games",
+        "label": "Games",
+        "icon": "🎲",
+        "color": "purple",
+        "tags": { "interests": ["games", "play"] }
       },
       {
         "id": "music",
-        "label": "Listening to or making music",
+        "label": "Music",
         "icon": "🎵",
+        "color": "pink",
         "tags": { "activityType": "music", "interests": ["music"] }
-      }
-    ]
-  },
-  {
-    "id": "people",
-    "prompt": "How do you like to spend time with people?",
-    "options": [
-      {
-        "id": "big-group",
-        "label": "In a big, lively group",
-        "icon": "🎉",
-        "tags": { "activityType": "social", "interests": ["community"] }
       },
       {
-        "id": "small-group",
-        "label": "In a small, calm group",
-        "icon": "☕",
-        "tags": { "activityType": "social", "accessibilityFeatures": ["quiet-space"] }
+        "id": "outside",
+        "label": "Outside",
+        "icon": "🌳",
+        "color": "green",
+        "tags": { "activityType": "outdoor", "interests": ["nature", "walking"] }
       },
       {
-        "id": "learn",
-        "label": "Learning something new together",
-        "icon": "📚",
-        "tags": { "activityType": "learning", "interests": ["skills", "education"] }
-      },
-      {
-        "id": "food",
-        "label": "Sharing food and cooking",
-        "icon": "🍲",
-        "tags": { "activityType": "food", "interests": ["cooking", "food"] }
-      }
-    ]
-  },
-  {
-    "id": "access",
-    "prompt": "What helps you feel comfortable at an event?",
-    "options": [
-      {
-        "id": "quiet",
-        "label": "A quiet, low-noise space",
-        "icon": "🤫",
-        "tags": { "accessibilityFeatures": ["sensory-friendly", "quiet-space"] }
-      },
-      {
-        "id": "wheelchair",
-        "label": "Step-free, wheelchair access",
-        "icon": "♿",
-        "tags": { "accessibilityFeatures": ["wheelchair-accessible"] }
-      },
-      {
-        "id": "support",
-        "label": "Bringing a support worker",
-        "icon": "🤝",
-        "tags": { "accessibilityFeatures": ["support-worker-welcome"] }
-      },
-      {
-        "id": "asl",
-        "label": "Sign language interpretation",
-        "icon": "🧏",
-        "tags": { "accessibilityFeatures": ["asl-interpretation"] }
+        "id": "friends",
+        "label": "Friends",
+        "icon": "👥",
+        "color": "blue",
+        "tags": { "activityType": "social", "interests": ["community", "friends"] }
       }
     ]
   },
   {
     "id": "where",
-    "prompt": "Where would you like to join in?",
+    "prompt": "Where to go?",
+    "helperPrompt": "Where should they go?",
     "options": [
       {
-        "id": "in-person",
-        "label": "In person, out in the community",
-        "icon": "📍",
-        "tags": { "attendance": "in-person" }
+        "id": "close",
+        "label": "Close to home",
+        "icon": "🏠",
+        "color": "blue",
+        "tags": { "interests": ["nearby"] }
       },
       {
-        "id": "online",
-        "label": "Online, from home",
-        "icon": "💻",
-        "tags": { "attendance": "virtual" }
+        "id": "travel",
+        "label": "Can travel",
+        "icon": "🚌",
+        "color": "orange",
+        "tags": { "interests": ["transit"] }
       },
       {
-        "id": "either",
-        "label": "Either is fine with me",
-        "icon": "👍",
+        "id": "anywhere",
+        "label": "Doesn't matter",
+        "icon": "🤷",
+        "color": "pink",
         "tags": {}
+      }
+    ]
+  },
+  {
+    "id": "who",
+    "prompt": "Who's with you?",
+    "helperPrompt": "Who goes with them?",
+    "options": [
+      {
+        "id": "solo",
+        "label": "Just me",
+        "icon": "🙋",
+        "color": "blue",
+        "tags": { "interests": ["solo"] }
       },
       {
-        "id": "wellness",
-        "label": "Somewhere calm and relaxing",
-        "icon": "🧘",
-        "tags": { "activityType": "wellness", "interests": ["wellness"] }
+        "id": "support",
+        "label": "Support person",
+        "icon": "🤝",
+        "color": "green",
+        "tags": { "accessibilityFeatures": ["support-worker-welcome"] }
+      },
+      {
+        "id": "group",
+        "label": "With a group",
+        "icon": "👥",
+        "color": "purple",
+        "tags": { "activityType": "social", "interests": ["community"] }
+      },
+      {
+        "id": "any",
+        "label": "Don't mind",
+        "icon": "😊",
+        "color": "pink",
+        "tags": {}
+      }
+    ]
+  },
+  {
+    "id": "time",
+    "prompt": "Best time?",
+    "helperPrompt": "Best time for them?",
+    "options": [
+      {
+        "id": "morning",
+        "label": "Morning",
+        "icon": "☀️",
+        "color": "orange",
+        "tags": { "interests": ["morning"] }
+      },
+      {
+        "id": "afternoon",
+        "label": "Afternoon",
+        "icon": "🌤️",
+        "color": "blue",
+        "tags": { "interests": ["afternoon"] }
+      },
+      {
+        "id": "evening",
+        "label": "Evening",
+        "icon": "🌙",
+        "color": "purple",
+        "tags": { "interests": ["evening"] }
+      }
+    ]
+  },
+  {
+    "id": "join",
+    "prompt": "How to join in?",
+    "helperPrompt": "How do they join in?",
+    "options": [
+      {
+        "id": "watch",
+        "label": "Watching",
+        "icon": "👀",
+        "color": "blue",
+        "tags": { "interests": ["watching"] }
+      },
+      {
+        "id": "doing",
+        "label": "Doing",
+        "icon": "🎯",
+        "color": "orange",
+        "tags": { "interests": ["hands-on"] }
+      },
+      {
+        "id": "talking",
+        "label": "Talking",
+        "icon": "💬",
+        "color": "pink",
+        "tags": { "activityType": "social", "interests": ["conversation"] }
+      },
+      {
+        "id": "quiet",
+        "label": "Quiet space",
+        "icon": "🤫",
+        "color": "green",
+        "tags": { "accessibilityFeatures": ["quiet-space", "sensory-friendly"] }
+      }
+    ]
+  },
+  {
+    "id": "access",
+    "prompt": "Need any help?",
+    "helperPrompt": "Do they need help?",
+    "options": [
+      {
+        "id": "wheelchair",
+        "label": "Mobility",
+        "icon": "♿",
+        "color": "blue",
+        "tags": { "accessibilityFeatures": ["wheelchair-accessible"] }
+      },
+      {
+        "id": "communicate",
+        "label": "Communicate",
+        "icon": "💬",
+        "color": "pink",
+        "tags": { "accessibilityFeatures": ["support-worker-welcome"] }
+      },
+      {
+        "id": "quiet-space",
+        "label": "Quiet space",
+        "icon": "🔇",
+        "color": "green",
+        "tags": { "accessibilityFeatures": ["quiet-space", "sensory-friendly"] }
+      },
+      {
+        "id": "transport",
+        "label": "Getting there",
+        "icon": "🚐",
+        "color": "orange",
+        "tags": { "interests": ["transport"] }
+      },
+      {
+        "id": "visual",
+        "label": "Visual support",
+        "icon": "👁️",
+        "color": "purple",
+        "tags": { "accessibilityFeatures": ["asl-interpretation"] }
+      }
+    ]
+  },
+  {
+    "id": "remind",
+    "prompt": "How to remind?",
+    "helperPrompt": "How to remind them?",
+    "options": [
+      {
+        "id": "text",
+        "label": "Text",
+        "icon": "📱",
+        "color": "blue",
+        "tags": { "interests": ["text-reminder"] }
+      },
+      {
+        "id": "call",
+        "label": "Call",
+        "icon": "☎️",
+        "color": "green",
+        "tags": { "interests": ["call-reminder"] }
+      },
+      {
+        "id": "support-worker",
+        "label": "Support worker",
+        "icon": "🤝",
+        "color": "orange",
+        "tags": { "accessibilityFeatures": ["support-worker-welcome"] }
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "icon": "✉️",
+        "color": "pink",
+        "tags": { "interests": ["email-reminder"] }
       }
     ]
   },
   {
     "id": "cost",
-    "prompt": "What works best for your budget?",
+    "prompt": "Free or pay?",
+    "helperPrompt": "Free or pay for them?",
     "options": [
       {
         "id": "free",
-        "label": "Free events only",
+        "label": "Free only",
         "icon": "🆓",
+        "color": "green",
         "tags": { "cost": "free" }
       },
       {
         "id": "low",
-        "label": "Low cost is okay",
-        "icon": "💲",
+        "label": "A few dollars",
+        "icon": "💵",
+        "color": "blue",
         "tags": { "cost": "low-cost" }
       },
       {
         "id": "any",
-        "label": "Cost isn't a worry",
-        "icon": "💳",
+        "label": "Doesn't matter",
+        "icon": "🤷",
+        "color": "pink",
         "tags": {}
-      },
-      {
-        "id": "family",
-        "label": "Good for the whole family",
-        "icon": "👨‍👩‍👧",
-        "tags": { "ageGroup": "all-ages", "interests": ["family"] }
       }
     ]
   }

@@ -22,7 +22,7 @@ export default function ResultsPage() {
     [answers]
   );
 
-  const tookQuiz = Object.keys(answers).length > 0;
+  const tookQuiz = Object.values(answers).some((ids) => ids.length > 0);
 
   if (scored.length === 0) {
     return (
@@ -50,7 +50,7 @@ export default function ResultsPage() {
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-6 py-10">
       <header className="flex flex-col items-center gap-3 text-center">
         <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50 sm:text-4xl">
-          {tookQuiz ? "Opportunities picked for you" : "All opportunities"}
+          {tookQuiz ? "Events for you!" : "All opportunities"}
         </h1>
         <p className="text-lg text-zinc-600 dark:text-zinc-300" aria-live="polite">
           Showing {index + 1} of {scored.length}
