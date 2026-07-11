@@ -5,6 +5,7 @@
  * content aloud in audio mode. Free, built into browsers, client-side only.
  */
 import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { speechText } from "@/lib/speechText";
 
 // Support is static per browser; an empty subscribe is fine. The server
 // snapshot is `false` so SSR and first client render agree.
@@ -21,7 +22,7 @@ export function useSpeech() {
     (text: string) => {
       if (!supported) return;
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
+      const utterance = new SpeechSynthesisUtterance(speechText(text));
       utterance.rate = 0.95;
       window.speechSynthesis.speak(utterance);
     },

@@ -45,9 +45,7 @@ export function ChatQuestion({
   const { speak, supported } = useSpeech();
   const hasAutoRead = useRef(false);
 
-  const optionsText = question.options
-    .map((o) => `${o.label}${o.icon ? ` ${o.icon}` : ""}`)
-    .join(". ");
+  const optionsText = question.options.map((o) => o.label).join(". ");
 
   function readAloud() {
     if (!supported) return;
