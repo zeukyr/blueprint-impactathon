@@ -45,7 +45,10 @@ export interface ExtractedDraft {
   details: ExtractedField<string>;
   date: ExtractedField<string>; // ISO yyyy-mm-dd
   location: ExtractedField<string>;
+  startTime: ExtractedField<string>; // HH:MM
+  endTime: ExtractedField<string>; // HH:MM
   imageUrl: ExtractedField<string>;
+  ctaLabel: ExtractedField<string>;
   ctaUrl: ExtractedField<string>;
   /** Suggested tags only — the org must confirm them in the form. */
   suggested: {

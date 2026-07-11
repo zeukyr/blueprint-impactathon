@@ -74,5 +74,24 @@
     "accessibilityFeatures": ["wheelchair-accessible", "sensory-friendly", "support-worker-welcome"],
     "cta": { "label": "Contact", "url": "https://kwhab.ca/" },
     "imageUrl": "/events/garden.png"
+  },
+  {
+    "id": "demo-tech-workshop",
+    "name": "Demo Tech Workshop",
+    "organization": "demo-org",
+    "details": "Learn the basics of web accessibility and inclusive design. Perfect for developers and designers who want to make their sites accessible to everyone.",
+    "location": "Tech Hub, Kitchener",
+    "coordinates": { "lat": 43.4512, "lng": -80.4918 },
+    "date": "2026-07-15",
+    "startTime": "10:00",
+    "endTime": "12:00",
+    "cost": "free",
+    "ageGroup": "adults",
+    "activityType": "learning",
+    "attendance": "in-person",
+    "interests": ["technology", "learning", "accessibility"],
+    "accessibilityFeatures": ["wheelchair-accessible", "asl-interpretation"],
+    "cta": { "label": "Register", "url": "https://example.com/register" },
+    "imageUrl": "/events/tech.png"
   }
 ]

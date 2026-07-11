@@ -48,7 +48,10 @@ export interface PostingFormValues {
   details: string;
   date: string;
   location: string;
+  startTime: string; // HH:MM
+  endTime: string; // HH:MM
   imageUrl: string;
+  ctaLabel: string;
   ctaUrl: string;
   cost: Cost | "";
   ageGroup: AgeGroup | "";
@@ -66,7 +69,10 @@ const BLANK: PostingFormValues = {
   details: "",
   date: "",
   location: "",
+  startTime: "",
+  endTime: "",
   imageUrl: "",
+  ctaLabel: "",
   ctaUrl: "",
   cost: "",
   ageGroup: "",
@@ -83,7 +89,10 @@ function fromDraft(d: ExtractedDraft): { form: PostingFormValues; check: CheckFl
     details: d.details.value ?? "",
     date: d.date.value ?? "",
     location: d.location.value ?? "",
+    startTime: d.startTime.value ?? "",
+    endTime: d.endTime.value ?? "",
     imageUrl: d.imageUrl.value ?? "",
+    ctaLabel: d.ctaLabel.value ?? "",
     ctaUrl: d.ctaUrl.value ?? "",
     cost: d.suggested.cost.value ?? "",
     ageGroup: d.suggested.ageGroup.value ?? "",
@@ -97,6 +106,10 @@ function fromDraft(d: ExtractedDraft): { form: PostingFormValues; check: CheckFl
   };
   flag("name", d.name);
   flag("details", d.details);
+  flag("startTime", d.startTime);
+  flag("endTime", d.endTime);
+  flag("ctaLabel", d.ctaLabel);
+  flag("ctaUrl", d.ctaUrl);
   flag("cost", d.suggested.cost);
   flag("ageGroup", d.suggested.ageGroup);
   flag("activityType", d.suggested.activityType);

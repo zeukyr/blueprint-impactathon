@@ -14,8 +14,8 @@ create table if not exists public.events_analytics (
   -- opportunity involved (null for site-wide actions)
   event_id text,
 
-  -- owning organization (null for site-wide actions)
-  org_id text,
+  -- owning organization (null for site-wide actions, foreign key to organizations.id)
+  org_id bigint,
 
   action text not null check (action in (
     'card_impression',

@@ -10,6 +10,7 @@ import Link from "next/link";
 import {
   DEMO_ORG_ID,
   deletePosting,
+  duplicatePosting,
   listPostings,
   type PostingRecord,
 } from "@/intake/postingStore";
@@ -22,8 +23,24 @@ export default function OrgDashboardPage() {
   }, []);
 
   async function handleDelete(p: PostingRecord) {
-    if (!window.confirm(`Remove "${p.name}"? This cannot be undone.`)) return;
+    if (!window.confirm(`Archive "${p.name}"? This cannot be undone.`)) return;
     await deletePosting(p.id);
+    setPostings(await listPostings(DEMO_ORG_ID));
+  }
+
+  async function handleDuplicate(p: PostingRecord) {
+    const currentDate = new Date(p.date || new Date());
+    const nextDate = new Date(currentDate);
+    nextDate.setDate(nextDate.getDate() + 7); // Default: +7 days
+    const newDate = nextDate.toISOString().split("T")[0];
+
+    const dateStr = window.prompt(
+      `Duplicate "${p.name}" for which date? (YYYY-MM-DD)`,
+      newDate
+    );
+    if (!dateStr) return;
+
+    await duplicatePosting(p.id, dateStr);
     setPostings(await listPostings(DEMO_ORG_ID));
   }
 
@@ -80,7 +97,7 @@ export default function OrgDashboardPage() {
                   <span className="capitalize">{p.reviewStatus}</span>
                 </p>
               </div>
-              <div className="flex shrink-0 gap-2">
+              <div className="flex shrink-0 flex-wrap gap-2">
                 <Link
                   href={`/org/edit/${p.id}`}
                   className="rounded-full border-2 border-emerald-600 px-5 py-2 text-lg font-semibold text-emerald-700 hover:bg-emerald-50"
@@ -89,10 +106,19 @@ export default function OrgDashboardPage() {
                 </Link>
                 <button
                   type="button"
+                  onClick={() => handleDuplicate(p)}
+                  className="rounded-full border-2 border-blue-300 px-5 py-2 text-lg font-semibold text-blue-700 hover:bg-blue-50"
+                  title="Duplicate for a recurring event"
+                >
+                  Duplicate
+                </button>
+                <button
+                  type="button"
                   onClick={() => handleDelete(p)}
                   className="rounded-full border-2 border-red-300 px-5 py-2 text-lg font-semibold text-red-700 hover:bg-red-50"
+                  title="Archive this posting"
                 >
-                  Remove
+                  Archive
                 </button>
               </div>
             </li>

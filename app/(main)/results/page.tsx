@@ -5,7 +5,7 @@
  * recommendations shown in a two-column grid. Persists via sessionStorage so
  * returning to the Quiz tab after browsing still shows these picks.
  */
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getEvents, getQuestions } from "@/lib/data";
@@ -13,6 +13,7 @@ import { recommendEvents } from "@/lib/scoring";
 import { EventCard } from "@/components/EventCard";
 import { RainbowCharacter } from "@/components/RainbowCharacter";
 import { useQuizState } from "@/hooks/useQuizState";
+import { logEvent } from "@/analytics/logEvent";
 
 export default function ResultsPage() {
   const router = useRouter();
@@ -22,6 +23,13 @@ export default function ResultsPage() {
     () => recommendEvents(getEvents(), getQuestions(), answers),
     [answers]
   );
+
+  useEffect(() => {
+    logEvent({
+      action: "quiz_completion",
+      detail: { matchCount: scored.length },
+    });
+  }, [scored.length]);
 
   function takeQuizAgain() {
     reset();

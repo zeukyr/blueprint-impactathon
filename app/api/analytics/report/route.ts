@@ -16,19 +16,56 @@ import { buildOrgReport } from "@/analytics/orgReport";
 import { reportToCsv } from "@/analytics/exportReport";
 import type { AnalyticsRow } from "@/analytics/logEvent";
 
+async function resolveOrgId(
+  orgIdentifier: string | null
+): Promise<string | null> {
+  if (!orgIdentifier) return null;
+
+  // Look it up by slug
+  const config = getSupabaseConfig();
+  if (!config) return null;
+
+  const slug = orgIdentifier
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "");
+
+  try {
+    const response = await fetch(
+      `${config.url}/rest/v1/organizations?slug=eq.${encodeURIComponent(slug)}&select=id`,
+      {
+        headers: {
+          apikey: config.anonKey,
+          authorization: `Bearer ${config.anonKey}`,
+        },
+      }
+    );
+
+    if (response.ok) {
+      const data = await response.json();
+      if (data.length > 0) {
+        return data[0].id;
+      }
+    }
+  } catch {
+    // Continue without resolution
+  }
+  return null;
+}
+
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const orgId = searchParams.get("org_id");
+  const orgIdParam = searchParams.get("org_id");
   const from = searchParams.get("from");
   const to = searchParams.get("to");
   const format = searchParams.get("format") ?? "json";
 
   // Validate required params
-  if (!orgId || !from || !to) {
+  if (!orgIdParam || !from || !to) {
     return NextResponse.json(
       {
         error:
-          "Missing required params: org_id, from (YYYY-MM-DD), to (YYYY-MM-DD)",
+          "Missing required params: org_id (name or numeric ID), from (YYYY-MM-DD), to (YYYY-MM-DD)",
       },
       { status: 400 }
     );
@@ -55,9 +92,18 @@ export async function GET(req: Request) {
   }
 
   try {
+    // Resolve org identifier to numeric ID
+    const orgId = await resolveOrgId(orgIdParam);
+    if (!orgId) {
+      return NextResponse.json(
+        { error: "Organization not found" },
+        { status: 404 }
+      );
+    }
+
     // Query events_analytics for this org in the date range
     const res = await fetch(
-      `${config.url}/rest/v1/events_analytics?org_id=eq.${encodeURIComponent(orgId)}&select=event_id,org_id,action,detail,coarse_region,created_at&order=created_at`,
+      `${config.url}/rest/v1/events_analytics?org_id=eq.${orgId}&select=event_id,org_id,action,detail,coarse_region,created_at&order=created_at`,
       {
         method: "GET",
         headers: {
@@ -78,12 +124,31 @@ export async function GET(req: Request) {
 
     const rows: AnalyticsRow[] = await res.json();
 
-    // TODO (maintainer): fetch totalOpportunitiesPosted from the postings table
-    // scoped to this org and date range. For now, we return 0 and let the
-    // front-end supply it if needed.
-    const totalOpportunitiesPosted = 0;
+    // Query postings table for this org in the date range
+    let totalOpportunitiesPosted = 0;
+    const postingsRes = await fetch(
+      `${config.url}/rest/v1/postings?org_id=eq.${orgId}&review_status=neq.archived&date=gte.${from}&date=lte.${to}&select=id&limit=1&count=exact`,
+      {
+        method: "GET",
+        headers: {
+          apikey: config.anonKey,
+          authorization: `Bearer ${config.anonKey}`,
+          "content-type": "application/json",
+        },
+      }
+    );
 
-    const report = buildOrgReport(rows, orgId, from, to, totalOpportunitiesPosted);
+    if (postingsRes.ok) {
+      const countHeader = postingsRes.headers.get("content-range");
+      if (countHeader) {
+        const match = countHeader.match(/\/(\d+)$/);
+        if (match) {
+          totalOpportunitiesPosted = parseInt(match[1], 10);
+        }
+      }
+    }
+
+    const report = buildOrgReport(rows, orgIdParam, from, to, totalOpportunitiesPosted);
 
     // Return in requested format
     if (format === "csv") {
@@ -92,7 +157,7 @@ export async function GET(req: Request) {
         status: 200,
         headers: {
           "content-type": "text/csv;charset=utf-8",
-          "content-disposition": `attachment; filename="${orgId}-report-${from}-to-${to}.csv"`,
+          "content-disposition": `attachment; filename="${orgIdParam}-report-${from}-to-${to}.csv"`,
         },
       });
     }

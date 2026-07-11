@@ -66,9 +66,9 @@ export default function AnalyticsPage() {
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-10">
       <header>
-        <h1 className="text-3xl font-bold text-zinc-900">Funding reports</h1>
+        <h1 className="text-3xl font-bold text-zinc-900">Engagement reports</h1>
         <p className="mt-1 text-lg text-zinc-700">
-          View and download engagement metrics for grant applications.
+          View and download engagement metrics for your opportunities.
         </p>
       </header>
 

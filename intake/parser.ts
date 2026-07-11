@@ -79,7 +79,10 @@ function emptyDraft(sourceType: SourceType): ExtractedDraft {
     details: none(),
     date: none(),
     location: none(),
+    startTime: none(),
+    endTime: none(),
     imageUrl: none(),
+    ctaLabel: none(),
     ctaUrl: none(),
     suggested: {
       cost: none(),

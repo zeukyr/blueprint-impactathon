@@ -2,6 +2,9 @@
  * A single community opportunity as a visual-first card: large image on top,
  * short plain-language labels, and a clear call to action.
  */
+"use client";
+
+import { useEffect } from "react";
 import type { AccessibilityFeature, ScoredEvent } from "@/types";
 import { EventImage } from "@/components/EventImage";
 import { getEventImageUrl } from "@/lib/eventImages";
@@ -10,6 +13,7 @@ import {
   formatEventTimeRange,
 } from "@/lib/eventFormat";
 import { cn } from "@/lib/utils";
+import { logEvent } from "@/analytics/logEvent";
 
 const ACCESS_ICONS: Record<AccessibilityFeature, string> = {
   "wheelchair-accessible": "♿",
@@ -42,6 +46,14 @@ export function EventCard({
     event.attendance === "virtual"
       ? "Online"
       : event.location.split(",")[0];
+
+  useEffect(() => {
+    logEvent({
+      action: "card_impression",
+      eventId: event.id,
+      orgId: event.organization,
+    });
+  }, [event.id, event.organization]);
 
   return (
     <article
@@ -111,6 +123,14 @@ export function EventCard({
 
         <a
           href={event.cta.url}
+          onClick={() =>
+            logEvent({
+              action: "cta_click",
+              eventId: event.id,
+              orgId: event.organization,
+              detail: { cta: event.cta.label },
+            })
+          }
           target="_blank"
           rel="noopener noreferrer"
           className="mt-auto inline-flex touch-manipulation items-center justify-center rounded-full bg-emerald-600 px-5 py-3 text-lg font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
