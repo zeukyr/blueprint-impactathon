@@ -1,57 +1,71 @@
+"use client";
+
 /**
- * Landing / browse. Welcomes people and offers two clear paths: take the
- * quiz to find opportunities that fit, or browse everything. Below, a preview
- * of upcoming opportunities as friendly cards (CLAUDE.md guiding principle).
+ * Landing page (CLAUDE.md §3 Screen 1). This IS the intro screen — the
+ * text/audio choice is the first thing people see when they open the site,
+ * with a clear way to skip straight to browsing all opportunities.
  */
 import Link from "next/link";
-import { getEvents } from "@/lib/data";
-import { EventCard } from "@/components/EventCard";
+import { useRouter } from "next/navigation";
+import { getQuestions } from "@/lib/data";
+import { useQuizState } from "@/hooks/useQuizState";
 
 export default function Home() {
-  const events = getEvents();
+  const router = useRouter();
+  const { setAudioMode, reset } = useQuizState();
+  const firstStep = getQuestions()[0]?.id;
+
+  function begin(audio: boolean) {
+    reset();
+    setAudioMode(audio);
+    router.push(`/quiz/${firstStep}`);
+  }
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-12 px-6 py-12">
-      <header className="flex flex-col items-center gap-6 text-center">
-        <h1 className="text-4xl font-bold leading-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl">
+    <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-10 px-6 py-16 text-center">
+      <div className="flex flex-col gap-4">
+        <h1 className="text-4xl font-bold text-zinc-900">
           Find ways to connect, take part, and belong
         </h1>
-        <p className="max-w-2xl text-xl leading-8 text-zinc-600 dark:text-zinc-300">
-          Discover welcoming community opportunities near you. Answer a few
-          simple questions and we&apos;ll suggest activities you might enjoy.
+        <p className="text-xl text-zinc-600">
+          How would you like to take the quiz?
         </p>
-        <div className="flex flex-col gap-4 sm:flex-row">
-          <Link
-            href="/quiz"
-            className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-8 py-4 text-xl font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
-          >
-            Start the quiz
-          </Link>
-          <Link
-            href="/results"
-            className="inline-flex items-center justify-center rounded-full border-2 border-zinc-400 px-8 py-4 text-xl font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 dark:text-zinc-100 dark:hover:bg-zinc-800"
-          >
-            Browse all opportunities
-          </Link>
-        </div>
-      </header>
+      </div>
 
-      <section aria-labelledby="upcoming" className="flex flex-col gap-6">
-        <h2
-          id="upcoming"
-          className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50"
+      <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => begin(false)}
+          className="flex min-h-44 touch-manipulation flex-col items-center justify-center gap-3 rounded-2xl border-4 border-zinc-300 bg-white p-8 transition-colors hover:border-emerald-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
         >
-          Upcoming opportunities
-        </h2>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {events.slice(0, 4).map((event) => (
-            <EventCard
-              key={event.id}
-              scored={{ event, score: 0, reasons: [] }}
-            />
-          ))}
-        </div>
-      </section>
+          <span aria-hidden="true" className="text-6xl">
+            📖
+          </span>
+          <span className="text-2xl font-semibold text-zinc-900">
+            Read the questions
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => begin(true)}
+          className="flex min-h-44 touch-manipulation flex-col items-center justify-center gap-3 rounded-2xl border-4 border-zinc-300 bg-white p-8 transition-colors hover:border-emerald-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
+        >
+          <span aria-hidden="true" className="text-6xl">
+            🔊
+          </span>
+          <span className="text-2xl font-semibold text-zinc-900">
+            Listen to the questions
+          </span>
+        </button>
+      </div>
+
+      <Link
+        href="/browse"
+        className="text-lg font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800"
+      >
+        Skip the quiz and browse all opportunities
+      </Link>
     </div>
   );
 }

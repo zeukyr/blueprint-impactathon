@@ -35,20 +35,20 @@ export function EventCard({
   return (
     <article
       className={cn(
-        "flex flex-col gap-4 rounded-2xl border-2 border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900",
+        "flex flex-col gap-4 rounded-2xl border-2 border-zinc-200 bg-white p-6 shadow-sm",
         className
       )}
     >
       <header className="flex flex-col gap-1">
-        <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+        <p className="text-sm font-medium text-emerald-700">
           {event.organization}
         </p>
-        <h3 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
+        <h3 className="text-2xl font-semibold text-zinc-900">
           {event.name}
         </h3>
       </header>
 
-      <dl className="flex flex-col gap-1 text-lg text-zinc-700 dark:text-zinc-300">
+      <dl className="flex flex-col gap-1 text-lg text-zinc-700">
         <div className="flex gap-2">
           <dt aria-hidden="true">📅</dt>
           <dd>{dateLabel}</dd>
@@ -66,7 +66,7 @@ export function EventCard({
         </div>
       </dl>
 
-      <p className="text-lg leading-7 text-zinc-800 dark:text-zinc-200">
+      <p className="text-lg leading-7 text-zinc-800">
         {event.details}
       </p>
 
@@ -75,7 +75,7 @@ export function EventCard({
           {event.accessibilityFeatures.map((f) => (
             <li
               key={f}
-              className="rounded-full bg-zinc-100 px-3 py-1 text-sm text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+              className="rounded-full bg-zinc-100 px-3 py-1 text-sm text-zinc-700"
             >
               {ACCESS_LABELS[f]}
             </li>
@@ -84,7 +84,7 @@ export function EventCard({
       )}
 
       {showReasons && reasons.length > 0 && (
-        <p className="rounded-xl bg-emerald-50 px-4 py-3 text-base text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100">
+        <p className="rounded-xl bg-emerald-50 px-4 py-3 text-base text-emerald-900">
           <span className="font-medium">Why this fits you: </span>
           {reasons.join(". ")}.
         </p>
@@ -94,7 +94,7 @@ export function EventCard({
         href={event.cta.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-2 inline-flex items-center justify-center rounded-full bg-emerald-600 px-6 py-4 text-xl font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
+        className="mt-2 inline-flex touch-manipulation items-center justify-center rounded-full bg-emerald-600 px-6 py-4 text-xl font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
       >
         {event.cta.label}
       </a>

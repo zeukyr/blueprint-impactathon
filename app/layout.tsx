@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -16,6 +16,17 @@ export const metadata: Metadata = {
   title: "Belonging Collective — Community Opportunities",
   description:
     "Discover welcoming community opportunities to connect, take part, and belong.",
+};
+
+export const viewport: Viewport = {
+  // Explicit (rather than relying on the Next.js default) so the site never
+  // gets a stray override that breaks mobile scaling, and so we can opt into
+  // safe-area insets. Never disable pinch-zoom — WCAG 1.4.4 requires it.
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#059669",
+  colorScheme: "light",
 };
 
 export default function RootLayout({

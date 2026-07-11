@@ -29,10 +29,10 @@ export function AudioToggle({
       aria-pressed={on}
       onClick={() => onChange(!on)}
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border-2 px-5 py-3 text-lg font-medium transition-colors",
+        "inline-flex touch-manipulation items-center gap-2 rounded-full border-2 px-5 py-3 text-lg font-medium transition-colors",
         on
           ? "border-emerald-600 bg-emerald-600 text-white"
-          : "border-zinc-400 bg-white text-zinc-800 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800",
+          : "border-zinc-400 bg-white text-zinc-800 hover:bg-zinc-100",
         className
       )}
     >

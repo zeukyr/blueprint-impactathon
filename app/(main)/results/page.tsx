@@ -3,8 +3,8 @@
 /**
  * Results (CLAUDE.md §3 Screen 3). Turns the quiz answers into ranked event
  * recommendations and shows them one card at a time with simple paging, each
- * with a clear call to action. If the quiz was skipped, this becomes a plain
- * browse of all opportunities.
+ * with a clear call to action. Plain browsing lives on its own Browse Events
+ * tab, so this page always assumes the quiz was taken.
  */
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -22,19 +22,17 @@ export default function ResultsPage() {
     [answers]
   );
 
-  const tookQuiz = Object.keys(answers).length > 0;
-
   if (scored.length === 0) {
     return (
       <div className="mx-auto flex max-w-2xl flex-1 flex-col items-center gap-6 px-6 py-16 text-center">
-        <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">
+        <h1 className="text-3xl font-bold text-zinc-900">
           No matches just yet
         </h1>
-        <p className="text-xl text-zinc-600 dark:text-zinc-300">
+        <p className="text-xl text-zinc-600">
           Try the quiz again with different answers, or browse everything.
         </p>
         <Link
-          href="/quiz"
+          href="/"
           className="rounded-full bg-emerald-600 px-8 py-4 text-xl font-semibold text-white hover:bg-emerald-700"
         >
           Start over
@@ -49,22 +47,22 @@ export default function ResultsPage() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-6 py-10">
       <header className="flex flex-col items-center gap-3 text-center">
-        <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50 sm:text-4xl">
-          {tookQuiz ? "Opportunities picked for you" : "All opportunities"}
+        <h1 className="text-3xl font-bold text-zinc-900 sm:text-4xl">
+          Opportunities picked for you
         </h1>
-        <p className="text-lg text-zinc-600 dark:text-zinc-300" aria-live="polite">
+        <p className="text-lg text-zinc-600" aria-live="polite">
           Showing {index + 1} of {scored.length}
         </p>
       </header>
 
-      <EventCard scored={item} showReasons={tookQuiz} />
+      <EventCard scored={item} showReasons />
 
       <div className="flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={() => setCurrent((c) => Math.max(0, c - 1))}
           disabled={index === 0}
-          className="rounded-full border-2 border-zinc-400 px-6 py-3 text-lg font-medium text-zinc-800 transition-colors enabled:hover:bg-zinc-100 disabled:opacity-40 dark:text-zinc-100 dark:enabled:hover:bg-zinc-800"
+          className="touch-manipulation rounded-full border-2 border-zinc-400 px-6 py-3 text-lg font-medium text-zinc-800 transition-colors enabled:hover:bg-zinc-100 disabled:opacity-40"
         >
           ← Previous
         </button>
@@ -74,24 +72,18 @@ export default function ResultsPage() {
             setCurrent((c) => Math.min(scored.length - 1, c + 1))
           }
           disabled={index === scored.length - 1}
-          className="rounded-full border-2 border-zinc-400 px-6 py-3 text-lg font-medium text-zinc-800 transition-colors enabled:hover:bg-zinc-100 disabled:opacity-40 dark:text-zinc-100 dark:enabled:hover:bg-zinc-800"
+          className="touch-manipulation rounded-full border-2 border-zinc-400 px-6 py-3 text-lg font-medium text-zinc-800 transition-colors enabled:hover:bg-zinc-100 disabled:opacity-40"
         >
           Next →
         </button>
       </div>
 
-      <div className="flex flex-col items-center gap-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-        <Link
-          href="/quiz"
-          className="text-lg font-medium text-emerald-700 underline underline-offset-4 dark:text-emerald-400"
-        >
-          {tookQuiz ? "Take the quiz again" : "Take the quiz"}
-        </Link>
+      <div className="flex flex-col items-center gap-3 border-t border-zinc-200 pt-6">
         <Link
           href="/"
-          className="text-base text-zinc-500 underline underline-offset-4 dark:text-zinc-400"
+          className="text-lg font-medium text-emerald-700 underline underline-offset-4"
         >
-          Back to home
+          Take the quiz again
         </Link>
       </div>
     </div>

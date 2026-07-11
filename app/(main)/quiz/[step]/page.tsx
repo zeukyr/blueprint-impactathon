@@ -44,7 +44,7 @@ export default function QuizStepPage({
 
   function goPrev() {
     if (isFirst) {
-      router.push("/quiz");
+      router.push("/");
     } else {
       router.push(`/quiz/${questions[index - 1].id}`);
     }
@@ -54,7 +54,7 @@ export default function QuizStepPage({
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-6 py-10">
       <div className="flex items-center justify-between">
         <p
-          className="text-lg font-medium text-zinc-600 dark:text-zinc-400"
+          className="text-lg font-medium text-zinc-600"
           aria-live="polite"
         >
           Question {index + 1} of {questions.length}
@@ -68,7 +68,7 @@ export default function QuizStepPage({
 
       {/* Progress bar */}
       <div
-        className="h-3 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
+        className="h-3 w-full overflow-hidden rounded-full bg-zinc-200"
         role="progressbar"
         aria-valuenow={index + 1}
         aria-valuemin={1}
@@ -91,7 +91,7 @@ export default function QuizStepPage({
         <button
           type="button"
           onClick={goPrev}
-          className="rounded-full border-2 border-zinc-400 px-6 py-3 text-lg font-medium text-zinc-800 transition-colors hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 dark:text-zinc-100 dark:hover:bg-zinc-800"
+          className="touch-manipulation rounded-full border-2 border-zinc-400 px-6 py-3 text-lg font-medium text-zinc-800 transition-colors hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
         >
           ← Back
         </button>
@@ -99,15 +99,15 @@ export default function QuizStepPage({
         <button
           type="button"
           onClick={goNext}
-          className="rounded-full bg-emerald-600 px-8 py-3 text-lg font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
+          className="touch-manipulation rounded-full bg-emerald-600 px-8 py-3 text-lg font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
         >
           {isLast ? "See my results" : "Next →"}
         </button>
       </div>
 
       <Link
-        href="/results"
-        className="text-center text-base font-medium text-emerald-700 underline underline-offset-4 dark:text-emerald-400"
+        href="/browse"
+        className="text-center text-base font-medium text-emerald-700 underline underline-offset-4"
       >
         Skip the rest and browse all opportunities
       </Link>

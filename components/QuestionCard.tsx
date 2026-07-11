@@ -37,7 +37,7 @@ export function QuestionCard({
     <section aria-labelledby={`q-${question.id}`}>
       <h2
         id={`q-${question.id}`}
-        className="mb-8 text-center text-3xl font-semibold leading-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl"
+        className="mb-8 text-center text-3xl font-semibold leading-tight text-zinc-900 sm:text-4xl"
       >
         {question.prompt}
       </h2>
@@ -60,11 +60,11 @@ export function QuestionCard({
                 if (audioMode && supported) speak(option.label);
               }}
               className={cn(
-                "flex min-h-40 flex-col items-center justify-center gap-3 rounded-2xl border-4 p-6 text-center transition-all",
+                "flex min-h-40 touch-manipulation flex-col items-center justify-center gap-3 rounded-2xl border-4 p-6 text-center transition-all",
                 "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500",
                 isSelected
-                  ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950"
-                  : "border-zinc-300 bg-white hover:border-emerald-400 dark:border-zinc-700 dark:bg-zinc-900"
+                  ? "border-emerald-600 bg-emerald-50"
+                  : "border-zinc-300 bg-white hover:border-emerald-400"
               )}
             >
               {option.icon && (
@@ -72,7 +72,7 @@ export function QuestionCard({
                   {option.icon}
                 </span>
               )}
-              <span className="text-xl font-medium text-zinc-900 dark:text-zinc-50">
+              <span className="text-xl font-medium text-zinc-900">
                 {option.label}
               </span>
             </button>
