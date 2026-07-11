@@ -14,12 +14,12 @@ import { EventCard } from "@/components/EventCard";
 import { useQuizState } from "@/hooks/useQuizState";
 
 export default function ResultsPage() {
-  const { answers } = useQuizState();
+  const { answers, postalCode } = useQuizState();
   const [current, setCurrent] = useState(0);
 
   const scored = useMemo(
-    () => recommendEvents(getEvents(), getQuestions(), answers),
-    [answers]
+    () => recommendEvents(getEvents(), getQuestions(), answers, postalCode),
+    [answers, postalCode]
   );
 
   if (scored.length === 0) {

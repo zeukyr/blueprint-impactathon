@@ -3,8 +3,9 @@
 /**
  * A single quiz question screen (CLAUDE.md §3 Screen 2). Shows one question at
  * a time with Prev/Next navigation and a progress indicator. The `[step]`
- * segment is the question id. In Next 16 `params` is a Promise, unwrapped with
- * React's `use()` in this client component.
+ * segment is the question id, plus a final optional "postal" step for the
+ * user's area (first 3 postal characters). In Next 16 `params` is a Promise,
+ * unwrapped with React's `use()` in this client component.
  */
 import { use } from "react";
 import Link from "next/link";
@@ -12,9 +13,12 @@ import { useRouter } from "next/navigation";
 import { notFound } from "next/navigation";
 import { getQuestions } from "@/lib/data";
 import { QuestionCard } from "@/components/QuestionCard";
+import { PostalCodeStep } from "@/components/PostalCodeStep";
 import { AudioToggle } from "@/components/AudioToggle";
 import { useQuizState } from "@/hooks/useQuizState";
 import { useSpeech } from "@/hooks/useSpeech";
+
+const POSTAL_STEP = "postal";
 
 export default function QuizStepPage({
   params,
@@ -23,20 +27,32 @@ export default function QuizStepPage({
 }) {
   const { step } = use(params);
   const router = useRouter();
-  const { answers, answer, audioMode, setAudioMode } = useQuizState();
+  const {
+    answers,
+    answer,
+    audioMode,
+    setAudioMode,
+    postalCode,
+    setPostalCode,
+  } = useQuizState();
   const { supported } = useSpeech();
 
   const questions = getQuestions();
-  const index = questions.findIndex((q) => q.id === step);
-  if (index === -1) notFound();
+  const isPostalStep = step === POSTAL_STEP;
+  const questionIndex = questions.findIndex((q) => q.id === step);
+  if (!isPostalStep && questionIndex === -1) notFound();
 
-  const question = questions[index];
+  // The postal step is the last step, after every question.
+  const totalSteps = questions.length + 1;
+  const index = isPostalStep ? questions.length : questionIndex;
   const isFirst = index === 0;
-  const isLast = index === questions.length - 1;
+  const isLast = isPostalStep;
 
   function goNext() {
     if (isLast) {
       router.push("/results");
+    } else if (index === questions.length - 1) {
+      router.push(`/quiz/${POSTAL_STEP}`);
     } else {
       router.push(`/quiz/${questions[index + 1].id}`);
     }
@@ -45,6 +61,8 @@ export default function QuizStepPage({
   function goPrev() {
     if (isFirst) {
       router.push("/");
+    } else if (isPostalStep) {
+      router.push(`/quiz/${questions[questions.length - 1].id}`);
     } else {
       router.push(`/quiz/${questions[index - 1].id}`);
     }
@@ -57,7 +75,7 @@ export default function QuizStepPage({
           className="text-lg font-medium text-zinc-600"
           aria-live="polite"
         >
-          Question {index + 1} of {questions.length}
+          Question {index + 1} of {totalSteps}
         </p>
         <AudioToggle
           on={audioMode}
@@ -72,20 +90,28 @@ export default function QuizStepPage({
         role="progressbar"
         aria-valuenow={index + 1}
         aria-valuemin={1}
-        aria-valuemax={questions.length}
+        aria-valuemax={totalSteps}
       >
         <div
           className="h-full rounded-full bg-emerald-600 transition-all"
-          style={{ width: `${((index + 1) / questions.length) * 100}%` }}
+          style={{ width: `${((index + 1) / totalSteps) * 100}%` }}
         />
       </div>
 
-      <QuestionCard
-        question={question}
-        selected={answers[question.id]}
-        onSelect={(optionId) => answer(question.id, optionId)}
-        audioMode={audioMode}
-      />
+      {isPostalStep ? (
+        <PostalCodeStep
+          value={postalCode}
+          onChange={setPostalCode}
+          audioMode={audioMode}
+        />
+      ) : (
+        <QuestionCard
+          question={questions[index]}
+          selected={answers[questions[index].id]}
+          onSelect={(optionId) => answer(questions[index].id, optionId)}
+          audioMode={audioMode}
+        />
+      )}
 
       <div className="mt-4 flex items-center justify-between gap-4">
         <button
@@ -101,7 +127,11 @@ export default function QuizStepPage({
           onClick={goNext}
           className="touch-manipulation rounded-full bg-emerald-600 px-8 py-3 text-lg font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
         >
-          {isLast ? "See my results" : "Next →"}
+          {isLast
+            ? postalCode
+              ? "See my results"
+              : "Skip and see my results"
+            : "Next →"}
         </button>
       </div>
 

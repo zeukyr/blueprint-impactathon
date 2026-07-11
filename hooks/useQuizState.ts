@@ -15,13 +15,20 @@ import type { QuizAnswers } from "@/types";
 
 const ANSWERS_KEY = "bc.quiz.answers";
 const AUDIO_KEY = "bc.quiz.audio";
+const POSTAL_KEY = "bc.quiz.postal";
 
 interface QuizStateSnapshot {
   answers: QuizAnswers;
   audioMode: boolean;
+  /** Optional first 3 characters of the user's postal code (FSA). */
+  postalCode: string;
 }
 
-const SERVER_SNAPSHOT: QuizStateSnapshot = { answers: {}, audioMode: false };
+const SERVER_SNAPSHOT: QuizStateSnapshot = {
+  answers: {},
+  audioMode: false,
+  postalCode: "",
+};
 
 const listeners = new Set<() => void>();
 // Cached so getSnapshot returns a stable reference until state actually changes.
@@ -34,6 +41,7 @@ function readFromStorage(): QuizStateSnapshot {
     return {
       answers: answersRaw ? (JSON.parse(answersRaw) as QuizAnswers) : {},
       audioMode: audioRaw ? (JSON.parse(audioRaw) as boolean) : false,
+      postalCode: window.sessionStorage.getItem(POSTAL_KEY) ?? "",
     };
   } catch {
     return SERVER_SNAPSHOT;
@@ -60,7 +68,7 @@ function subscribe(listener: () => void): () => void {
 }
 
 export function useQuizState() {
-  const { answers, audioMode } = useSyncExternalStore(
+  const { answers, audioMode, postalCode } = useSyncExternalStore(
     subscribe,
     getSnapshot,
     () => SERVER_SNAPSHOT
@@ -78,10 +86,24 @@ export function useQuizState() {
     emit();
   }, []);
 
-  const reset = useCallback(() => {
-    window.sessionStorage.removeItem(ANSWERS_KEY);
+  const setPostalCode = useCallback((code: string) => {
+    window.sessionStorage.setItem(POSTAL_KEY, code);
     emit();
   }, []);
 
-  return { answers, answer, audioMode, setAudioMode, reset };
+  const reset = useCallback(() => {
+    window.sessionStorage.removeItem(ANSWERS_KEY);
+    window.sessionStorage.removeItem(POSTAL_KEY);
+    emit();
+  }, []);
+
+  return {
+    answers,
+    answer,
+    audioMode,
+    setAudioMode,
+    postalCode,
+    setPostalCode,
+    reset,
+  };
 }

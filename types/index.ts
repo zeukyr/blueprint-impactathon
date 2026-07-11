@@ -70,6 +70,9 @@ export interface EventItem {
   /** Short plain-language description shown on the results card. */
   details: string;
   location: string;
+  /** Forward sortation area — first 3 characters of the postal code (e.g.
+   *  "N2L"). Used for optional "near you" scoring. Omit for virtual events. */
+  postalCode?: string;
   date: string;
   cost: Cost;
   ageGroup: AgeGroup;

@@ -51,7 +51,12 @@ export function answersToTags(
  * with light weighting: accessibility needs matter most (they can make an
  * event usable or not), then activity type, then everything else.
  */
-export function scoreEvent(event: EventItem, profile: Tags): ScoredEvent {
+export function scoreEvent(
+  event: EventItem,
+  profile: Tags,
+  /** Optional FSA (first 3 characters of the user's postal code). */
+  postalCode?: string
+): ScoredEvent {
   let score = 0;
   const reasons: string[] = [];
 
@@ -95,6 +100,20 @@ export function scoreEvent(event: EventItem, profile: Tags): ScoredEvent {
     }
   }
 
+  // Location: compare forward sortation areas (first 3 postal characters).
+  // Exact FSA = same neighbourhood; matching first letter = same broad region.
+  if (postalCode && event.postalCode) {
+    const user = postalCode.toUpperCase();
+    const venue = event.postalCode.toUpperCase();
+    if (user === venue) {
+      score += 3;
+      reasons.push("It's close to you");
+    } else if (user[0] === venue[0]) {
+      score += 1;
+      reasons.push("It's in your area");
+    }
+  }
+
   if (profile.ageGroup) {
     if (event.ageGroup === profile.ageGroup || event.ageGroup === "all-ages") {
       score += 1;
@@ -112,19 +131,26 @@ export function recommendEvents(
   events: EventItem[],
   questions: Question[],
   answers: QuizAnswers,
+  postalCode?: string,
   limit = 8
 ): ScoredEvent[] {
   const profile = answersToTags(questions, answers);
-  const hasAnswers = Object.keys(answers).length > 0;
+  const hasAnswers = Object.keys(answers).length > 0 || Boolean(postalCode);
 
-  const scored = events.map((event) => scoreEvent(event, profile));
+  const scored = events.map((event) =>
+    scoreEvent(event, profile, postalCode)
+  );
 
   if (!hasAnswers) {
     return scored.slice(0, limit);
   }
 
-  return scored
+  const matches = scored
     .filter((s) => s.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);
+
+  // If nothing matched (e.g. the user answered "not sure" to everything),
+  // show a general selection rather than an empty page.
+  return matches.length > 0 ? matches : scored.slice(0, limit);
 }
