@@ -116,6 +116,10 @@ export function QuizChat() {
         phase === "questions" && "quiz-shell-with-tabbar"
       )}
     >
+      <h1 className="mb-4 text-center text-3xl font-bold text-[var(--quiz-ink)] sm:text-4xl">
+        Find an event for you!
+      </h1>
+
       {/* Top bar: helper mode + skip quiz */}
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-base font-medium text-[var(--quiz-ink)]">
