@@ -9,14 +9,6 @@ import { createClient } from "@supabase/supabase-js";
 import { getSupabaseConfig } from "@/lib/supabase";
 import type { PostingFormValues } from "./DraftPostingForm";
 import type { PostingIntakeFields } from "./types";
-import type {
-  AccessibilityFeature,
-  ActivityType,
-  AgeGroup,
-  Attendance,
-  Cost,
-} from "@/types";
-import type { ExtractionStatus, ReviewStatus, SourceType } from "./types";
 
 export interface PostingRecord extends PostingFormValues, PostingIntakeFields {
   id: string;
@@ -70,16 +62,16 @@ function rowToRecord(row: Record<string, unknown>): PostingRecord {
     ageGroup: (row.age_group || "") as AgeGroup | "",
     activityType: (row.activity_type || "") as ActivityType | "",
     attendance: (row.attendance || "") as Attendance | "",
-    accessibilityFeatures:
-      (row.accessibility_features as AccessibilityFeature[]) || [],
+    interests: (row.interests as string[]) || [],
+    accessibilityFeatures: (row.accessibility_features as string[]) || [],
     ctaLabel: row.cta_label as string,
     ctaUrl: row.cta_url as string,
     imageUrl: row.image_url as string,
-    sourceUrl: row.source_url as string | null,
-    sourceType: row.source_type as SourceType,
-    extractionStatus: row.extraction_status as ExtractionStatus,
+    sourceUrl: row.source_url as string,
+    sourceType: row.source_type as string,
+    extractionStatus: row.extraction_status as string,
     imageRightsConfirmed: row.image_rights_confirmed as boolean,
-    reviewStatus: row.review_status as ReviewStatus,
+    reviewStatus: row.review_status as string,
     createdAt: row.created_at as string,
     updatedAt: row.updated_at as string,
   };
@@ -101,6 +93,7 @@ function recordToRow(
     age_group: record.ageGroup,
     activity_type: record.activityType,
     attendance: record.attendance,
+    interests: record.interests,
     accessibility_features: record.accessibilityFeatures,
     cta_label: record.ctaLabel,
     cta_url: record.ctaUrl,
