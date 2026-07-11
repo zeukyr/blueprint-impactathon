@@ -19,11 +19,25 @@ export function useSpeech() {
   );
 
   const speak = useCallback(
-    (text: string) => {
+    (text: string, onEnd?: () => void) => {
       if (!supported) return;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(speechText(text));
       utterance.rate = 0.95;
+      if (onEnd) {
+        // Browsers can fire both `end` and `error` for the same utterance
+        // (e.g. right around the cancel() above) — guard so callers chaining
+        // an action off onEnd (like advancing to the next quiz question)
+        // never run it twice for one utterance.
+        let fired = false;
+        const fireOnce = () => {
+          if (fired) return;
+          fired = true;
+          onEnd();
+        };
+        utterance.onend = fireOnce;
+        utterance.onerror = fireOnce;
+      }
       window.speechSynthesis.speak(utterance);
     },
     [supported]
