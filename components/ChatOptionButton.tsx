@@ -31,15 +31,25 @@ export function ChatOptionButton({
       disabled={disabled}
       onClick={onToggle}
       className={cn(
-        "quiz-option-btn flex min-h-[52px] min-w-[44px] items-center gap-2 rounded-xl border-[3px] bg-white px-4 py-3",
+        "quiz-option-btn flex min-h-[52px] min-w-[44px] items-center gap-2 rounded-xl border-[3px] px-4 py-3",
         "text-lg font-semibold transition-all",
         "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--quiz-accent)]",
         "disabled:cursor-default disabled:opacity-70",
         colors.border,
         colors.text,
-        selected && colors.selected
+        selected ? colors.selectedBg : "bg-white"
       )}
     >
+      <span
+        aria-hidden="true"
+        className={cn(
+          "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold leading-none",
+          colors.border,
+          selected ? cn(colors.text, "bg-white") : "text-transparent"
+        )}
+      >
+        ✓
+      </span>
       {option.icon && (
         <span aria-hidden="true" className="text-2xl leading-none">
           {option.icon}
