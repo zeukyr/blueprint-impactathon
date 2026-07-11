@@ -1,9 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f3;
+  --foreground: #1a1a1a;
+
+  /* Quiz chat theme — warm, high-contrast, hand-drawn feel */
+  --quiz-bg: #faf8f3;
+  --quiz-ink: #1a1a1a;
+  --quiz-muted: #5c5c5c;
+  --quiz-border: #1a1a1a;
+  --quiz-accent: #4a90e2;
+  --quiz-dot-empty: #d4cfc4;
   color-scheme: light;
+
+  /* Fixed bottom tab bar: min-h-20 (5rem) + its safe-area padding + border. */
+  --tabbar-height: calc(5rem + env(safe-area-inset-bottom) + 2px);
 }
 
 @theme inline {
@@ -16,8 +27,138 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Mobile browsers flash a translucent grey overlay on tap by default, which
+   reads as the whole control going grey/darker right when it's selected.
+   We show our own selected/active states, so disable the built-in one. */
+button,
+a,
+[role="button"],
+[role="checkbox"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Quiz chat styles ── */
+
+.quiz-shell {
+  background: var(--quiz-bg);
+  min-height: 100%;
+}
+
+/* Reserve room below the fixed tab bar, and tell the browser's native
+   scrollIntoView (used to bring each new question into view) to stop short
+   of it too — otherwise "nearest" thinks the question is visible even
+   though its bottom half is hidden under the bar. */
+.quiz-shell-with-tabbar {
+  padding-bottom: calc(var(--tabbar-height) + 1.5rem);
+}
+
+.quiz-active-question {
+  scroll-margin-bottom: calc(var(--tabbar-height) + 1rem);
+}
+
+.quiz-bubble {
+  position: relative;
+  background: white;
+  border: 2.5px solid var(--quiz-border);
+  border-radius: 1.25rem;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.06);
+}
+
+.quiz-bubble::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 18px;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-left: 2.5px solid var(--quiz-border);
+  border-bottom: 2.5px solid var(--quiz-border);
+  transform: rotate(45deg);
+}
+
+.quiz-next-btn {
+  background: var(--quiz-accent);
+}
+
+.quiz-next-btn:hover {
+  filter: brightness(1.08);
+}
+
+.quiz-option-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.quiz-read-btn {
+  background: white;
+  border: 2px solid var(--quiz-border);
+}
+
+/* Fade-in for new questions */
+@keyframes quiz-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quiz-fade-in {
+  animation: quiz-fade-in 0.55s ease-out both;
+}
+
+/* Rainbow character — subtle drift up/down and side to side */
+@keyframes quiz-float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(4px, -6px);
+  }
+  50% {
+    transform: translate(-3px, -4px);
+  }
+  75% {
+    transform: translate(3px, -7px);
+  }
+}
+
+.quiz-character-float {
+  animation: quiz-float 5s ease-in-out infinite;
+}
+
+/* Black PNG background blends away on the warm page */
+.quiz-character-img {
+  mix-blend-mode: screen;
+}
+
+.quiz-intro-btn:hover {
+  transform: scale(1.02);
+  transition: transform 0.15s ease;
+}
+
+.quiz-intro-btn:active {
+  transform: scale(0.98);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .quiz-fade-in,
+  .quiz-character-float {
+    animation: none;
+  }
+
+  .quiz-option-btn:active:not(:disabled) {
+    transform: none;
+  }
 }

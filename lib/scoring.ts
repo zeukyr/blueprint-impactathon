@@ -24,20 +24,23 @@ export function answersToTags(
   };
 
   for (const question of questions) {
-    const chosenId = answers[question.id];
-    if (!chosenId) continue;
-    const option = question.options.find((o) => o.id === chosenId);
-    if (!option) continue;
+    const chosenIds = answers[question.id];
+    if (!chosenIds?.length) continue;
 
-    const t = option.tags;
-    if (t.interests) profile.interests!.push(...t.interests);
-    if (t.accessibilityFeatures)
-      profile.accessibilityFeatures!.push(...t.accessibilityFeatures);
-    // Single-value dimensions: last answer wins (later questions refine).
-    if (t.activityType) profile.activityType = t.activityType;
-    if (t.ageGroup) profile.ageGroup = t.ageGroup;
-    if (t.cost) profile.cost = t.cost;
-    if (t.attendance) profile.attendance = t.attendance;
+    for (const chosenId of chosenIds) {
+      const option = question.options.find((o) => o.id === chosenId);
+      if (!option) continue;
+
+      const t = option.tags;
+      if (t.interests) profile.interests!.push(...t.interests);
+      if (t.accessibilityFeatures)
+        profile.accessibilityFeatures!.push(...t.accessibilityFeatures);
+      // Single-value dimensions: last answer wins (later questions refine).
+      if (t.activityType) profile.activityType = t.activityType;
+      if (t.ageGroup) profile.ageGroup = t.ageGroup;
+      if (t.cost) profile.cost = t.cost;
+      if (t.attendance) profile.attendance = t.attendance;
+    }
   }
 
   // De-dupe the array dimensions.
@@ -51,12 +54,7 @@ export function answersToTags(
  * with light weighting: accessibility needs matter most (they can make an
  * event usable or not), then activity type, then everything else.
  */
-export function scoreEvent(
-  event: EventItem,
-  profile: Tags,
-  /** Optional FSA (first 3 characters of the user's postal code). */
-  postalCode?: string
-): ScoredEvent {
+export function scoreEvent(event: EventItem, profile: Tags): ScoredEvent {
   let score = 0;
   const reasons: string[] = [];
 
@@ -100,20 +98,6 @@ export function scoreEvent(
     }
   }
 
-  // Location: compare forward sortation areas (first 3 postal characters).
-  // Exact FSA = same neighbourhood; matching first letter = same broad region.
-  if (postalCode && event.postalCode) {
-    const user = postalCode.toUpperCase();
-    const venue = event.postalCode.toUpperCase();
-    if (user === venue) {
-      score += 3;
-      reasons.push("It's close to you");
-    } else if (user[0] === venue[0]) {
-      score += 1;
-      reasons.push("It's in your area");
-    }
-  }
-
   if (profile.ageGroup) {
     if (event.ageGroup === profile.ageGroup || event.ageGroup === "all-ages") {
       score += 1;
@@ -131,26 +115,19 @@ export function recommendEvents(
   events: EventItem[],
   questions: Question[],
   answers: QuizAnswers,
-  postalCode?: string,
   limit = 8
 ): ScoredEvent[] {
   const profile = answersToTags(questions, answers);
-  const hasAnswers = Object.keys(answers).length > 0 || Boolean(postalCode);
+  const hasAnswers = Object.values(answers).some((ids) => ids.length > 0);
 
-  const scored = events.map((event) =>
-    scoreEvent(event, profile, postalCode)
-  );
+  const scored = events.map((event) => scoreEvent(event, profile));
 
   if (!hasAnswers) {
     return scored.slice(0, limit);
   }
 
-  const matches = scored
+  return scored
     .filter((s) => s.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);
-
-  // If nothing matched (e.g. the user answered "not sure" to everything),
-  // show a general selection rather than an empty page.
-  return matches.length > 0 ? matches : scored.slice(0, limit);
 }

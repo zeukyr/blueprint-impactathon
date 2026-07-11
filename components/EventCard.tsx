@@ -1,125 +1,123 @@
 /**
- * A single community opportunity, shown as a friendly card rather than a dense
- * calendar row (CLAUDE.md §2 UX). Leads with name + details and a clear call to
- * action. Optionally shows why it was recommended, for transparent results.
+ * A single community opportunity as a visual-first card: large image on top,
+ * short plain-language labels, and a clear call to action.
  */
-"use client";
-
-import { useEffect } from "react";
 import type { AccessibilityFeature, ScoredEvent } from "@/types";
+import { EventImage } from "@/components/EventImage";
+import { getEventImageUrl } from "@/lib/eventImages";
+import {
+  formatEventDate,
+  formatEventTimeRange,
+} from "@/lib/eventFormat";
 import { cn } from "@/lib/utils";
-import { logEvent } from "@/analytics/logEvent";
 
-const ACCESS_LABELS: Record<AccessibilityFeature, string> = {
-  "wheelchair-accessible": "♿ Wheelchair accessible",
-  "sensory-friendly": "🤫 Sensory friendly",
-  "asl-interpretation": "🧏 ASL interpretation",
-  "quiet-space": "😌 Quiet space",
-  "support-worker-welcome": "🤝 Support worker welcome",
+const ACCESS_ICONS: Record<AccessibilityFeature, string> = {
+  "wheelchair-accessible": "♿",
+  "sensory-friendly": "🤫",
+  "asl-interpretation": "🧏",
+  "quiet-space": "😌",
+  "support-worker-welcome": "🤝",
 };
 
 interface EventCardProps {
   scored: ScoredEvent;
   /** Show the "why this matches" reasons (results view). */
   showReasons?: boolean;
+  /** Distance label when sorted by proximity (e.g. "2.3 km away"). */
+  distanceLabel?: string;
   className?: string;
 }
 
 export function EventCard({
   scored,
   showReasons = false,
+  distanceLabel,
   className,
 }: EventCardProps) {
   const { event, reasons } = scored;
-  const dateLabel = new Date(event.date + "T00:00:00").toLocaleDateString(
-    "en-CA",
-    { weekday: "long", month: "long", day: "numeric" }
-  );
-
-  // Log impression when card is shown
-  useEffect(() => {
-    logEvent({
-      action: "card_impression",
-      eventId: event.id,
-      orgId: event.organization,
-    });
-  }, [event.id, event.organization]);
+  const imageUrl = getEventImageUrl(event);
+  const dateLabel = formatEventDate(event.date);
+  const timeLabel = formatEventTimeRange(event.startTime, event.endTime);
+  const locationShort =
+    event.attendance === "virtual"
+      ? "Online"
+      : event.location.split(",")[0];
 
   return (
     <article
       className={cn(
-        "flex flex-col gap-4 rounded-2xl border-2 border-zinc-200 bg-white p-6 shadow-sm",
+        "flex flex-col overflow-hidden rounded-2xl border-2 border-zinc-200 bg-white shadow-sm",
         className
       )}
+      aria-label={`${event.name} on ${dateLabel} at ${timeLabel}, ${event.location}`}
     >
-      <header className="flex flex-col gap-1">
-        <p className="text-sm font-medium text-emerald-700">
-          {event.organization}
+      <EventImage
+        src={imageUrl}
+        alt=""
+        className="rounded-t-[14px]"
+      />
+
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        <header className="flex flex-col gap-1">
+          <p className="text-sm font-medium text-emerald-700">
+            {event.organization}
+          </p>
+          <h3 className="text-xl font-bold leading-tight text-zinc-900">
+            {event.name}
+          </h3>
+        </header>
+
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base text-zinc-600">
+          <span>📅 {dateLabel}</span>
+          <span aria-hidden="true">·</span>
+          <span>🕐 {timeLabel}</span>
+          <span aria-hidden="true">·</span>
+          <span>📍 {locationShort}</span>
+          {distanceLabel && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{distanceLabel}</span>
+            </>
+          )}
+          <span aria-hidden="true">·</span>
+          <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-sm font-medium capitalize text-zinc-700">
+            {event.cost.replace("-", " ")}
+          </span>
         </p>
-        <h3 className="text-2xl font-semibold text-zinc-900">
-          {event.name}
-        </h3>
-      </header>
 
-      <dl className="flex flex-col gap-1 text-lg text-zinc-700">
-        <div className="flex gap-2">
-          <dt aria-hidden="true">📅</dt>
-          <dd>{dateLabel}</dd>
-        </div>
-        <div className="flex gap-2">
-          <dt aria-hidden="true">📍</dt>
-          <dd>
-            {event.location}
-            {event.attendance === "virtual" ? " (online)" : ""}
-          </dd>
-        </div>
-        <div className="flex gap-2">
-          <dt aria-hidden="true">💲</dt>
-          <dd className="capitalize">{event.cost.replace("-", " ")}</dd>
-        </div>
-      </dl>
+        {event.accessibilityFeatures.length > 0 && (
+          <ul
+            className="flex flex-wrap gap-1.5"
+            aria-label="Accessibility features"
+          >
+            {event.accessibilityFeatures.slice(0, 4).map((f) => (
+              <li
+                key={f}
+                className="rounded-full bg-emerald-50 px-2.5 py-1 text-sm text-emerald-800"
+                title={f.replace(/-/g, " ")}
+              >
+                <span aria-hidden="true">{ACCESS_ICONS[f]}</span>
+              </li>
+            ))}
+          </ul>
+        )}
 
-      <p className="text-lg leading-7 text-zinc-800">
-        {event.details}
-      </p>
+        {showReasons && reasons.length > 0 && (
+          <p className="line-clamp-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
+            <span className="font-semibold">Why this fits: </span>
+            {reasons[0]}
+          </p>
+        )}
 
-      {event.accessibilityFeatures.length > 0 && (
-        <ul className="flex flex-wrap gap-2" aria-label="Accessibility features">
-          {event.accessibilityFeatures.map((f) => (
-            <li
-              key={f}
-              className="rounded-full bg-zinc-100 px-3 py-1 text-sm text-zinc-700"
-            >
-              {ACCESS_LABELS[f]}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {showReasons && reasons.length > 0 && (
-        <p className="rounded-xl bg-emerald-50 px-4 py-3 text-base text-emerald-900">
-          <span className="font-medium">Why this fits you: </span>
-          {reasons.join(". ")}.
-        </p>
-      )}
-
-      <a
-        href={event.cta.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => {
-          const ctaType = event.cta.label.toLowerCase().replace(" ", "_");
-          logEvent({
-            action: "cta_click",
-            eventId: event.id,
-            orgId: event.organization,
-            detail: { cta: event.cta.label },
-          });
-        }}
-        className="mt-2 inline-flex touch-manipulation items-center justify-center rounded-full bg-emerald-600 px-6 py-4 text-xl font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
-      >
-        {event.cta.label}
-      </a>
+        <a
+          href={event.cta.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-auto inline-flex touch-manipulation items-center justify-center rounded-full bg-emerald-600 px-5 py-3 text-lg font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
+        >
+          {event.cta.label}
+        </a>
+      </div>
     </article>
   );
 }

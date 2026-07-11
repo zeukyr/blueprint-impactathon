@@ -5,7 +5,7 @@
  * text/audio choice is the first thing people see when they open the site,
  * with a clear way to skip straight to browsing all opportunities.
  */
-import Link from "next/link";
+
 import { useRouter } from "next/navigation";
 import { getQuestions } from "@/lib/data";
 import { useQuizState } from "@/hooks/useQuizState";
@@ -25,10 +25,9 @@ export default function Home() {
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-10 px-6 py-16 text-center">
       <div className="flex flex-col gap-4">
         <h1 className="text-4xl font-bold text-zinc-900">
-          Find ways to connect, take part, and belong
+          Do you want text or audio?
         </h1>
         <p className="text-xl text-zinc-600">
-          How would you like to take the quiz?
         </p>
       </div>
 
@@ -42,7 +41,7 @@ export default function Home() {
             📖
           </span>
           <span className="text-2xl font-semibold text-zinc-900">
-            Read the questions
+            Text
           </span>
         </button>
 
@@ -55,17 +54,11 @@ export default function Home() {
             🔊
           </span>
           <span className="text-2xl font-semibold text-zinc-900">
-            Listen to the questions
+            Audio
           </span>
         </button>
       </div>
 
-      <Link
-        href="/browse"
-        className="text-lg font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800"
-      >
-        Skip the quiz and browse all opportunities
-      </Link>
     </div>
   );
 }

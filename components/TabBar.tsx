@@ -8,17 +8,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { getQuestions } from "@/lib/data";
 import { useQuizState } from "@/hooks/useQuizState";
 
-/** Resume where the quiz was left off: first unanswered question, or the
- *  results screen if every question already has an answer. */
+/** Quiz tab goes to saved results after completion, otherwise the quiz flow. */
 function useQuizHref() {
-  const { answers } = useQuizState();
-  const questions = getQuestions();
-  const next = questions.find((q) => !answers[q.id]);
-  if (next) return `/quiz/${next.id}`;
-  return questions.length > 0 ? "/results" : "/quiz";
+  const { quizCompleted } = useQuizState();
+  return quizCompleted ? "/results" : "/quiz";
 }
 
 export function TabBar() {

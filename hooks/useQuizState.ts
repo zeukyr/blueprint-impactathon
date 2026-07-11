@@ -1,47 +1,56 @@
 "use client";
 
 /**
- * Persists the user's quiz answers and their text/audio preference across the
- * multi-step quiz routes using sessionStorage (cleared when the tab closes).
- * No backend needed for the MVP.
- *
- * Backed by a small module-level store read through `useSyncExternalStore`,
- * which is the React-sanctioned way to hydrate client state from an external
- * source without a setState-in-effect (and without SSR hydration mismatches —
- * the server snapshot is always the empty default).
+ * Persists quiz answers (multi-select), audio preference, and helper mode
+ * across the conversational quiz using sessionStorage.
  */
 import { useCallback, useSyncExternalStore } from "react";
 import type { QuizAnswers } from "@/types";
 
 const ANSWERS_KEY = "bc.quiz.answers";
 const AUDIO_KEY = "bc.quiz.audio";
-const POSTAL_KEY = "bc.quiz.postal";
+const HELPER_KEY = "bc.quiz.helper";
+const HELPER_NAME_KEY = "bc.quiz.helperName";
+const COMPLETED_KEY = "bc.quiz.completed";
+const STARTED_KEY = "bc.quiz.started";
 
 interface QuizStateSnapshot {
   answers: QuizAnswers;
   audioMode: boolean;
-  /** Optional first 3 characters of the user's postal code (FSA). */
-  postalCode: string;
+  helperMode: boolean;
+  helperName: string;
+  quizCompleted: boolean;
+  /** True once the text/audio intro question has been answered this session. */
+  hasStarted: boolean;
 }
 
 const SERVER_SNAPSHOT: QuizStateSnapshot = {
   answers: {},
   audioMode: false,
-  postalCode: "",
+  helperMode: false,
+  helperName: "",
+  quizCompleted: false,
+  hasStarted: false,
 };
 
 const listeners = new Set<() => void>();
-// Cached so getSnapshot returns a stable reference until state actually changes.
 let cache: QuizStateSnapshot | null = null;
 
 function readFromStorage(): QuizStateSnapshot {
   try {
     const answersRaw = window.sessionStorage.getItem(ANSWERS_KEY);
     const audioRaw = window.sessionStorage.getItem(AUDIO_KEY);
+    const helperRaw = window.sessionStorage.getItem(HELPER_KEY);
+    const helperNameRaw = window.sessionStorage.getItem(HELPER_NAME_KEY);
+    const completedRaw = window.sessionStorage.getItem(COMPLETED_KEY);
+    const startedRaw = window.sessionStorage.getItem(STARTED_KEY);
     return {
       answers: answersRaw ? (JSON.parse(answersRaw) as QuizAnswers) : {},
       audioMode: audioRaw ? (JSON.parse(audioRaw) as boolean) : false,
-      postalCode: window.sessionStorage.getItem(POSTAL_KEY) ?? "",
+      helperMode: helperRaw ? (JSON.parse(helperRaw) as boolean) : false,
+      helperName: helperNameRaw ?? "",
+      quizCompleted: completedRaw ? (JSON.parse(completedRaw) as boolean) : false,
+      hasStarted: startedRaw ? (JSON.parse(startedRaw) as boolean) : false,
     };
   } catch {
     return SERVER_SNAPSHOT;
@@ -54,7 +63,7 @@ function getSnapshot(): QuizStateSnapshot {
 }
 
 function emit() {
-  cache = null; // invalidate; next getSnapshot re-reads
+  cache = null;
   for (const l of listeners) l();
 }
 
@@ -68,15 +77,23 @@ function subscribe(listener: () => void): () => void {
 }
 
 export function useQuizState() {
-  const { answers, audioMode, postalCode } = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    () => SERVER_SNAPSHOT
-  );
+  const { answers, audioMode, helperMode, helperName, quizCompleted, hasStarted } =
+    useSyncExternalStore(subscribe, getSnapshot, () => SERVER_SNAPSHOT);
 
-  const answer = useCallback((questionId: string, optionId: string) => {
+  const setAnswer = useCallback((questionId: string, optionIds: string[]) => {
     const current = readFromStorage().answers;
-    const next = { ...current, [questionId]: optionId };
+    const next = { ...current, [questionId]: optionIds };
+    window.sessionStorage.setItem(ANSWERS_KEY, JSON.stringify(next));
+    emit();
+  }, []);
+
+  const toggleOption = useCallback((questionId: string, optionId: string) => {
+    const current = readFromStorage().answers;
+    const existing = current[questionId] ?? [];
+    const nextIds = existing.includes(optionId)
+      ? existing.filter((id) => id !== optionId)
+      : [...existing, optionId];
+    const next = { ...current, [questionId]: nextIds };
     window.sessionStorage.setItem(ANSWERS_KEY, JSON.stringify(next));
     emit();
   }, []);
@@ -86,24 +103,46 @@ export function useQuizState() {
     emit();
   }, []);
 
-  const setPostalCode = useCallback((code: string) => {
-    window.sessionStorage.setItem(POSTAL_KEY, code);
+  const setHelperMode = useCallback((on: boolean) => {
+    window.sessionStorage.setItem(HELPER_KEY, JSON.stringify(on));
+    emit();
+  }, []);
+
+  const setHelperName = useCallback((name: string) => {
+    window.sessionStorage.setItem(HELPER_NAME_KEY, name);
+    emit();
+  }, []);
+
+  const setQuizCompleted = useCallback((completed: boolean) => {
+    window.sessionStorage.setItem(COMPLETED_KEY, JSON.stringify(completed));
+    emit();
+  }, []);
+
+  const setHasStarted = useCallback((started: boolean) => {
+    window.sessionStorage.setItem(STARTED_KEY, JSON.stringify(started));
     emit();
   }, []);
 
   const reset = useCallback(() => {
     window.sessionStorage.removeItem(ANSWERS_KEY);
-    window.sessionStorage.removeItem(POSTAL_KEY);
+    window.sessionStorage.removeItem(COMPLETED_KEY);
     emit();
   }, []);
 
   return {
     answers,
-    answer,
+    setAnswer,
+    toggleOption,
     audioMode,
     setAudioMode,
-    postalCode,
-    setPostalCode,
+    helperMode,
+    setHelperMode,
+    helperName,
+    setHelperName,
+    quizCompleted,
+    setQuizCompleted,
+    hasStarted,
+    setHasStarted,
     reset,
   };
 }
