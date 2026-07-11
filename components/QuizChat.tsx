@@ -36,6 +36,8 @@ export function QuizChat() {
     setQuizCompleted,
     hasStarted,
     setHasStarted,
+    voiceModeEnabled,
+    setVoiceModeEnabled,
   } = useQuizState();
   const { speak, supported } = useSpeech();
 
@@ -228,6 +230,8 @@ export function QuizChat() {
                     completed={isCompleted}
                     variant={index}
                     autoRead={audioMode && isActive}
+                    voiceModeEnabled={voiceModeEnabled}
+                    onVoiceHeard={() => setVoiceModeEnabled(true)}
                     onNext={handleNext}
                     onSkip={skipQuestion}
                     isLast={index === questions.length - 1}
