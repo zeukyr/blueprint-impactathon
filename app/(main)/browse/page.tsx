@@ -10,6 +10,9 @@ import { EventCard } from "@/components/EventCard";
 import { EventFiltersPanel } from "@/components/EventFilters";
 import { LocationModal } from "@/components/LocationModal";
 import { useLocation } from "@/hooks/useLocation";
+import { useQuizState } from "@/hooks/useQuizState";
+import { useSpeech } from "@/hooks/useSpeech";
+import { speechForEventList } from "@/lib/eventSpeech";
 import {
   applyEventFilters,
   EMPTY_FILTERS,
@@ -28,6 +31,8 @@ export default function BrowsePage() {
     [allEvents]
   );
   const { location, setLocation } = useLocation();
+  const { audioMode } = useQuizState();
+  const { speak } = useSpeech();
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [showLocationModal, setShowLocationModal] = useState(false);
 
@@ -46,6 +51,13 @@ export default function BrowsePage() {
   }, [filtered, location]);
 
   const resultCount = sorted.length;
+
+  // Audio mode: read out the events whenever the visible list settles (on
+  // load, and again whenever filters/location change what's shown).
+  useEffect(() => {
+    if (!audioMode) return;
+    speak(speechForEventList(sorted));
+  }, [audioMode, sorted, speak]);
 
   return (
     <>

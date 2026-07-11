@@ -6,34 +6,34 @@ export const OPTION_COLOR_CLASSES: Record<
   { border: string; text: string; selectedBg: string }
 > = {
   blue: {
-    border: "border-[#4A90E2]",
-    text: "text-[#4A90E2]",
-    selectedBg: "bg-[#4A90E2]/25 ring-[3px] ring-[#4A90E2]",
+    border: "border-[#2E598C]",
+    text: "text-[#2E598C]",
+    selectedBg: "bg-[#2E598C]/25 ring-[3px] ring-[#2E598C]",
   },
   red: {
-    border: "border-[#E74C3C]",
-    text: "text-[#E74C3C]",
-    selectedBg: "bg-[#E74C3C]/25 ring-[3px] ring-[#E74C3C]",
+    border: "border-[#8F2F25]",
+    text: "text-[#8F2F25]",
+    selectedBg: "bg-[#8F2F25]/25 ring-[3px] ring-[#8F2F25]",
   },
   orange: {
-    border: "border-[#F5A623]",
-    text: "text-[#F5A623]",
-    selectedBg: "bg-[#F5A623]/25 ring-[3px] ring-[#F5A623]",
+    border: "border-[#986716]",
+    text: "text-[#986716]",
+    selectedBg: "bg-[#986716]/25 ring-[3px] ring-[#986716]",
   },
   pink: {
-    border: "border-[#FF6B9D]",
-    text: "text-[#FF6B9D]",
-    selectedBg: "bg-[#FF6B9D]/25 ring-[3px] ring-[#FF6B9D]",
+    border: "border-[#9E4261]",
+    text: "text-[#9E4261]",
+    selectedBg: "bg-[#9E4261]/25 ring-[3px] ring-[#9E4261]",
   },
   purple: {
-    border: "border-[#9B59B6]",
-    text: "text-[#9B59B6]",
-    selectedBg: "bg-[#9B59B6]/25 ring-[3px] ring-[#9B59B6]",
+    border: "border-[#603771]",
+    text: "text-[#603771]",
+    selectedBg: "bg-[#603771]/25 ring-[3px] ring-[#603771]",
   },
   green: {
-    border: "border-[#6bcb77]",
-    text: "text-[#3d9a4a]",
-    selectedBg: "bg-[#6bcb77]/25 ring-[3px] ring-[#6bcb77]",
+    border: "border-[#427E4A]",
+    text: "text-[#265F2E]",
+    selectedBg: "bg-[#427E4A]/25 ring-[3px] ring-[#427E4A]",
   },
 };
 
