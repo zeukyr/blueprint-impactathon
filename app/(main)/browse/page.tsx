@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Browse Events tab: filterable grid of community opportunities, sorted by
- * proximity once the user shares their location via the welcome popup.
+ * Browse Events tab: filterable grid of community opportunities, optionally
+ * sorted by proximity when the user chooses to set their location.
  */
 import { useEffect, useMemo, useState } from "react";
 import { getEvents } from "@/lib/data";
@@ -10,6 +10,9 @@ import { EventCard } from "@/components/EventCard";
 import { EventFiltersPanel } from "@/components/EventFilters";
 import { LocationModal } from "@/components/LocationModal";
 import { useLocation } from "@/hooks/useLocation";
+import { useQuizState } from "@/hooks/useQuizState";
+import { useSpeech } from "@/hooks/useSpeech";
+import { speechForEventList } from "@/lib/eventSpeech";
 import {
   applyEventFilters,
   EMPTY_FILTERS,
@@ -28,12 +31,10 @@ export default function BrowsePage() {
     [allEvents]
   );
   const { location, setLocation } = useLocation();
+  const { audioMode } = useQuizState();
+  const { speak } = useSpeech();
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [showLocationModal, setShowLocationModal] = useState(false);
-
-  useEffect(() => {
-    if (!location) setShowLocationModal(true);
-  }, [location]);
 
   const filtered = useMemo(
     () => applyEventFilters(allEvents, filters),
@@ -46,6 +47,13 @@ export default function BrowsePage() {
   }, [filtered, location]);
 
   const resultCount = sorted.length;
+
+  // Audio mode: read out the events whenever the visible list settles (on
+  // load, and again whenever filters/location change what's shown).
+  useEffect(() => {
+    if (!audioMode) return;
+    speak(speechForEventList(sorted));
+  }, [audioMode, sorted, speak]);
 
   return (
     <>

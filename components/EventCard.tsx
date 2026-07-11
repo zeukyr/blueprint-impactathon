@@ -1,6 +1,9 @@
+"use client";
+
 /**
  * A single community opportunity as a visual-first card: large image on top,
- * short plain-language labels, and a clear call to action.
+ * short plain-language labels, and a clear call to action. When audio mode
+ * is on, a speaker button reads the event aloud (Web Speech API).
  */
 "use client";
 
@@ -12,6 +15,9 @@ import {
   formatEventDate,
   formatEventTimeRange,
 } from "@/lib/eventFormat";
+import { speechForEvent } from "@/lib/eventSpeech";
+import { useQuizState } from "@/hooks/useQuizState";
+import { useSpeech } from "@/hooks/useSpeech";
 import { cn } from "@/lib/utils";
 import { logEvent } from "@/analytics/logEvent";
 
@@ -54,6 +60,9 @@ export function EventCard({
       orgId: event.organization,
     });
   }, [event.id, event.organization]);
+  const { audioMode } = useQuizState();
+  const { speak, supported } = useSpeech();
+  const showReadAloud = audioMode && supported;
 
   return (
     <article
@@ -70,13 +79,28 @@ export function EventCard({
       />
 
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <header className="flex flex-col gap-1">
-          <p className="text-sm font-medium text-emerald-700">
-            {event.organization}
-          </p>
-          <h3 className="text-xl font-bold leading-tight text-zinc-900">
-            {event.name}
-          </h3>
+        <header className="flex items-start gap-2">
+          <div className="flex-1">
+            <p className="text-sm font-medium text-emerald-700">
+              {event.organization}
+            </p>
+            <h3 className="text-xl font-bold leading-tight text-zinc-900">
+              {event.name}
+            </h3>
+          </div>
+
+          {showReadAloud && (
+            <button
+              type="button"
+              onClick={() => speak(speechForEvent(event))}
+              className="shrink-0 touch-manipulation rounded-full border-2 border-zinc-300 bg-white p-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
+              aria-label={`Read this event aloud: ${event.name}`}
+            >
+              <span aria-hidden="true" className="text-xl">
+                🔊
+              </span>
+            </button>
+          )}
         </header>
 
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base text-zinc-600">

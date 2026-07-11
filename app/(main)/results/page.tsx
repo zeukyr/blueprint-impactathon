@@ -5,31 +5,40 @@
  * recommendations shown in a two-column grid. Persists via sessionStorage so
  * returning to the Quiz tab after browsing still shows these picks.
  */
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getEvents, getQuestions } from "@/lib/data";
 import { recommendEvents } from "@/lib/scoring";
 import { EventCard } from "@/components/EventCard";
+import { EmailSignup } from "@/components/EmailSignup";
 import { RainbowCharacter } from "@/components/RainbowCharacter";
 import { useQuizState } from "@/hooks/useQuizState";
-import { logEvent } from "@/analytics/logEvent";
+import { useSpeech } from "@/hooks/useSpeech";
+import { speechForEventList } from "@/lib/eventSpeech";
 
 export default function ResultsPage() {
   const router = useRouter();
-  const { answers, reset } = useQuizState();
+  const { answers, reset, audioMode, quizCompleted } = useQuizState();
+  const { speak } = useSpeech();
+  const hasReadResults = useRef(false);
 
   const scored = useMemo(
     () => recommendEvents(getEvents(), getQuestions(), answers),
     [answers]
   );
 
+  // Audio mode: announce the picks once, the same way each quiz question is
+  // read aloud when it appears. Per-card 🔊 buttons cover hearing one again.
   useEffect(() => {
-    logEvent({
-      action: "quiz_completion",
-      detail: { matchCount: scored.length },
-    });
-  }, [scored.length]);
+    if (!audioMode || hasReadResults.current || scored.length === 0) return;
+    hasReadResults.current = true;
+    speak(
+      `Opportunities picked for you. ${speechForEventList(
+        scored.map((s) => s.event)
+      )}`
+    );
+  }, [audioMode, scored, speak]);
 
   function takeQuizAgain() {
     reset();
@@ -79,6 +88,10 @@ export default function ResultsPage() {
           </p>
         </div>
       </header>
+
+      {quizCompleted && (
+        <EmailSignup answers={answers} scored={scored} />
+      )}
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {scored.map((item) => (

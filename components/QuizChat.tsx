@@ -170,8 +170,8 @@ export function QuizChat() {
               type="button"
               onClick={() => startQuiz(false)}
               className={cn(
-                "quiz-intro-btn min-h-[56px] flex-1 rounded-xl border-[3px] border-[#4A90E2] bg-white px-6 py-4",
-                "text-xl font-bold text-[#4A90E2] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--quiz-accent)]"
+                "quiz-intro-btn min-h-[56px] flex-1 rounded-xl border-[3px] border-[#1D4ED8] bg-white px-6 py-4",
+                "text-xl font-bold text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--quiz-accent)]"
               )}
             >
               <span aria-hidden="true" className="mr-2">
@@ -183,8 +183,8 @@ export function QuizChat() {
               type="button"
               onClick={() => startQuiz(true)}
               className={cn(
-                "quiz-intro-btn min-h-[56px] flex-1 rounded-xl border-[3px] border-[#E74C3C] bg-white px-6 py-4",
-                "text-xl font-bold text-[#E74C3C] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--quiz-accent)]"
+                "quiz-intro-btn min-h-[56px] flex-1 rounded-xl border-[3px] border-[#DC2626] bg-white px-6 py-4",
+                "text-xl font-bold text-[#DC2626] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--quiz-accent)]"
               )}
             >
               <span aria-hidden="true" className="mr-2">
