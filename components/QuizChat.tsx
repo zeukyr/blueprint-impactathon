@@ -13,6 +13,7 @@ import { useSpeech } from "@/hooks/useSpeech";
 import { ChatQuestion } from "@/components/ChatQuestion";
 import { QuizProgress } from "@/components/QuizProgress";
 import { RainbowCharacter } from "@/components/RainbowCharacter";
+import { TabBar } from "@/components/TabBar";
 import { cn } from "@/lib/utils";
 
 type Phase = "intro" | "questions";
@@ -33,6 +34,8 @@ export function QuizChat() {
     reset,
     quizCompleted,
     setQuizCompleted,
+    hasStarted,
+    setHasStarted,
   } = useQuizState();
   const { speak, supported } = useSpeech();
 
@@ -45,6 +48,17 @@ export function QuizChat() {
       router.replace("/results");
     }
   }, [quizCompleted, router]);
+
+  // The text/audio question is only asked once per session — if it's already
+  // been answered, skip straight back into the questions where they left off.
+  useEffect(() => {
+    if (!hasStarted) return;
+    const resumeIndex = questions.findIndex((q) => !(q.id in answers));
+    setCurrentIndex(resumeIndex === -1 ? Math.max(questions.length - 1, 0) : resumeIndex);
+    setPhase("questions");
+    // Only ever needs to run once, right when the quiz view mounts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (phase !== "questions") return;
@@ -69,6 +83,7 @@ export function QuizChat() {
   function startQuiz(withAudio: boolean) {
     reset();
     setAudioMode(withAudio);
+    setHasStarted(true);
     setPhase("questions");
     setCurrentIndex(0);
     if (withAudio && supported) {
@@ -95,7 +110,12 @@ export function QuizChat() {
   }
 
   return (
-    <div className="quiz-shell mx-auto flex w-full max-w-xl flex-1 flex-col px-4 py-6 sm:px-6 sm:py-8">
+    <div
+      className={cn(
+        "quiz-shell mx-auto flex w-full max-w-xl flex-1 flex-col px-4 py-6 sm:px-6 sm:py-8",
+        phase === "questions" && "quiz-shell-with-tabbar"
+      )}
+    >
       {/* Top bar: helper mode + skip quiz */}
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-base font-medium text-[var(--quiz-ink)]">
@@ -197,6 +217,7 @@ export function QuizChat() {
                 <div
                   key={question.id}
                   ref={isActive ? activeRef : undefined}
+                  className={isActive ? "quiz-active-question" : undefined}
                 >
                   <ChatQuestion
                     question={question}
@@ -217,6 +238,8 @@ export function QuizChat() {
           </div>
         </div>
       )}
+
+      {phase === "questions" && <TabBar />}
     </div>
   );
 }
