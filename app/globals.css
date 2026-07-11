@@ -83,6 +83,19 @@ a,
   transform: rotate(45deg);
 }
 
+/* Mobile stacks the rainbow icon above the bubble instead of beside it
+   (see ChatQuestion's flex-col layout below sm:), so the tail should point
+   up at the icon instead of left. Desktop/tablet keep the left-pointing tail. */
+@media (max-width: 639.98px) {
+  .quiz-bubble::before {
+    left: 18px;
+    top: -10px;
+    border-left: 2.5px solid var(--quiz-border);
+    border-top: 2.5px solid var(--quiz-border);
+    border-bottom: none;
+  }
+}
+
 .quiz-next-btn {
   background: var(--quiz-accent);
 }

@@ -63,10 +63,10 @@ export function ChatQuestion({
       className="quiz-fade-in flex flex-col gap-3"
       aria-labelledby={`chat-q-${question.id}`}
     >
-      <div className="flex items-start gap-2 sm:gap-3">
+      <div className="flex flex-col items-start gap-2 sm:flex-row sm:gap-3">
         <RainbowCharacter animate={active} variant={variant} />
 
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex w-full min-w-0 flex-1 flex-col gap-2">
           <div className="flex items-start gap-2">
             <div
               id={`chat-q-${question.id}`}
