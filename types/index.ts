@@ -86,6 +86,10 @@ export interface EventItem {
   /** In-person venue coordinates for proximity sorting (omit for online events). */
   coordinates?: { lat: number; lng: number };
   date: string;
+  /** Start time in 24-hour HH:MM (local). */
+  startTime: string;
+  /** End time in 24-hour HH:MM (local). */
+  endTime: string;
   cost: Cost;
   ageGroup: AgeGroup;
   activityType: ActivityType;

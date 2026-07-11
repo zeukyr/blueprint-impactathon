@@ -1,21 +1,5 @@
 [
   {
-    "id": "kwhab-nature-walk",
-    "name": "Saturday Nature Walk",
-    "organization": "KW Habilitation",
-    "details": "A gentle, guided walk along accessible trails at Waterloo Park. All paces welcome. Bring water and comfy shoes.",
-    "location": "Waterloo Park, Waterloo",
-    "coordinates": { "lat": 43.4656, "lng": -80.5273 },
-    "date": "2026-07-18",
-    "cost": "free",
-    "ageGroup": "all-ages",
-    "activityType": "outdoor",
-    "attendance": "in-person",
-    "interests": ["nature", "walking", "community"],
-    "accessibilityFeatures": ["wheelchair-accessible", "support-worker-welcome"],
-    "cta": { "label": "Register", "url": "https://kwhab.ca/" }
-  },
-  {
     "id": "bc-art-studio",
     "name": "Open Art Studio",
     "organization": "Belonging Collective",
@@ -23,13 +7,16 @@
     "location": "Community Hub, Kitchener",
     "coordinates": { "lat": 43.4512, "lng": -80.4918 },
     "date": "2026-07-19",
+    "startTime": "13:00",
+    "endTime": "15:30",
     "cost": "free",
     "ageGroup": "adults",
     "activityType": "arts",
     "attendance": "in-person",
     "interests": ["art", "crafts", "community"],
     "accessibilityFeatures": ["sensory-friendly", "quiet-space", "wheelchair-accessible"],
-    "cta": { "label": "Learn More", "url": "https://kwhab.ca/the-belonging-collective/" }
+    "cta": { "label": "Learn More", "url": "https://kwhab.ca/the-belonging-collective/" },
+    "imageUrl": "/events/art.png"
   },
   {
     "id": "fam-cooking-club",
@@ -39,13 +26,16 @@
     "location": "St. Louis Kitchen, Kitchener",
     "coordinates": { "lat": 43.4398, "lng": -80.4786 },
     "date": "2026-07-20",
+    "startTime": "17:00",
+    "endTime": "19:00",
     "cost": "low-cost",
     "ageGroup": "all-ages",
     "activityType": "food",
     "attendance": "in-person",
     "interests": ["cooking", "food", "family", "community"],
     "accessibilityFeatures": ["wheelchair-accessible", "support-worker-welcome"],
-    "cta": { "label": "Register", "url": "https://kwhab.ca/" }
+    "cta": { "label": "Register", "url": "https://kwhab.ca/" },
+    "imageUrl": "/events/cooking.png"
   },
   {
     "id": "bc-music-jam",
@@ -55,59 +45,16 @@
     "location": "The Registry Theatre, Kitchener",
     "coordinates": { "lat": 43.451, "lng": -80.4922 },
     "date": "2026-07-21",
+    "startTime": "18:30",
+    "endTime": "20:00",
     "cost": "low-cost",
     "ageGroup": "youth",
     "activityType": "music",
     "attendance": "in-person",
     "interests": ["music", "community"],
     "accessibilityFeatures": ["asl-interpretation", "support-worker-welcome"],
-    "cta": { "label": "Learn More", "url": "https://kwhab.ca/the-belonging-collective/" }
-  },
-  {
-    "id": "kwhab-online-yoga",
-    "name": "Gentle Chair Yoga (Online)",
-    "organization": "KW Habilitation",
-    "details": "A calm, seated yoga class you can join from home over video call. Move at your own pace.",
-    "location": "Online (Zoom)",
-    "date": "2026-07-22",
-    "cost": "free",
-    "ageGroup": "adults",
-    "activityType": "wellness",
-    "attendance": "virtual",
-    "interests": ["wellness", "fitness"],
-    "accessibilityFeatures": ["quiet-space", "asl-interpretation"],
-    "cta": { "label": "Register", "url": "https://kwhab.ca/" }
-  },
-  {
-    "id": "fam-boccia",
-    "name": "Boccia & Bowling Afternoon",
-    "organization": "Family Network",
-    "details": "An easygoing afternoon of boccia and lawn bowling. Adaptive equipment available for all abilities.",
-    "location": "RIM Park, Waterloo",
-    "coordinates": { "lat": 43.4375, "lng": -80.5493 },
-    "date": "2026-07-23",
-    "cost": "low-cost",
-    "ageGroup": "all-ages",
-    "activityType": "sports",
-    "attendance": "in-person",
-    "interests": ["sports", "fitness", "community"],
-    "accessibilityFeatures": ["wheelchair-accessible", "support-worker-welcome"],
-    "cta": { "label": "Register", "url": "https://kwhab.ca/" }
-  },
-  {
-    "id": "bc-book-club",
-    "name": "Easy-Read Book Club (Online)",
-    "organization": "Belonging Collective",
-    "details": "Read short, easy-to-follow stories and chat about them online. A welcoming group for all reading levels.",
-    "location": "Online (Zoom)",
-    "date": "2026-07-24",
-    "cost": "free",
-    "ageGroup": "adults",
-    "activityType": "learning",
-    "attendance": "virtual",
-    "interests": ["education", "skills", "community"],
-    "accessibilityFeatures": ["quiet-space", "asl-interpretation"],
-    "cta": { "label": "Learn More", "url": "https://kwhab.ca/the-belonging-collective/" }
+    "cta": { "label": "Learn More", "url": "https://kwhab.ca/the-belonging-collective/" },
+    "imageUrl": "/events/music.png"
   },
   {
     "id": "kwhab-garden",
@@ -117,12 +64,15 @@
     "location": "Rockway Gardens, Kitchener",
     "coordinates": { "lat": 43.4347, "lng": -80.4767 },
     "date": "2026-07-25",
+    "startTime": "09:30",
+    "endTime": "11:30",
     "cost": "free",
     "ageGroup": "all-ages",
     "activityType": "outdoor",
     "attendance": "in-person",
     "interests": ["nature", "food", "community"],
     "accessibilityFeatures": ["wheelchair-accessible", "sensory-friendly", "support-worker-welcome"],
-    "cta": { "label": "Contact", "url": "https://kwhab.ca/" }
+    "cta": { "label": "Contact", "url": "https://kwhab.ca/" },
+    "imageUrl": "/events/garden.png"
   }
 ]
