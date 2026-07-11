@@ -11,12 +11,14 @@ const ANSWERS_KEY = "bc.quiz.answers";
 const AUDIO_KEY = "bc.quiz.audio";
 const HELPER_KEY = "bc.quiz.helper";
 const HELPER_NAME_KEY = "bc.quiz.helperName";
+const COMPLETED_KEY = "bc.quiz.completed";
 
 interface QuizStateSnapshot {
   answers: QuizAnswers;
   audioMode: boolean;
   helperMode: boolean;
   helperName: string;
+  quizCompleted: boolean;
 }
 
 const SERVER_SNAPSHOT: QuizStateSnapshot = {
@@ -24,6 +26,7 @@ const SERVER_SNAPSHOT: QuizStateSnapshot = {
   audioMode: false,
   helperMode: false,
   helperName: "",
+  quizCompleted: false,
 };
 
 const listeners = new Set<() => void>();
@@ -35,11 +38,13 @@ function readFromStorage(): QuizStateSnapshot {
     const audioRaw = window.sessionStorage.getItem(AUDIO_KEY);
     const helperRaw = window.sessionStorage.getItem(HELPER_KEY);
     const helperNameRaw = window.sessionStorage.getItem(HELPER_NAME_KEY);
+    const completedRaw = window.sessionStorage.getItem(COMPLETED_KEY);
     return {
       answers: answersRaw ? (JSON.parse(answersRaw) as QuizAnswers) : {},
       audioMode: audioRaw ? (JSON.parse(audioRaw) as boolean) : false,
       helperMode: helperRaw ? (JSON.parse(helperRaw) as boolean) : false,
       helperName: helperNameRaw ?? "",
+      quizCompleted: completedRaw ? (JSON.parse(completedRaw) as boolean) : false,
     };
   } catch {
     return SERVER_SNAPSHOT;
@@ -66,11 +71,8 @@ function subscribe(listener: () => void): () => void {
 }
 
 export function useQuizState() {
-  const { answers, audioMode, helperMode, helperName } = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    () => SERVER_SNAPSHOT
-  );
+  const { answers, audioMode, helperMode, helperName, quizCompleted } =
+    useSyncExternalStore(subscribe, getSnapshot, () => SERVER_SNAPSHOT);
 
   const setAnswer = useCallback((questionId: string, optionIds: string[]) => {
     const current = readFromStorage().answers;
@@ -105,8 +107,14 @@ export function useQuizState() {
     emit();
   }, []);
 
+  const setQuizCompleted = useCallback((completed: boolean) => {
+    window.sessionStorage.setItem(COMPLETED_KEY, JSON.stringify(completed));
+    emit();
+  }, []);
+
   const reset = useCallback(() => {
     window.sessionStorage.removeItem(ANSWERS_KEY);
+    window.sessionStorage.removeItem(COMPLETED_KEY);
     emit();
   }, []);
 
@@ -120,6 +128,8 @@ export function useQuizState() {
     setHelperMode,
     helperName,
     setHelperName,
+    quizCompleted,
+    setQuizCompleted,
     reset,
   };
 }

@@ -83,6 +83,8 @@ export interface EventItem {
   /** Short plain-language description shown on the results card. */
   details: string;
   location: string;
+  /** In-person venue coordinates for proximity sorting (omit for online events). */
+  coordinates?: { lat: number; lng: number };
   date: string;
   cost: Cost;
   ageGroup: AgeGroup;

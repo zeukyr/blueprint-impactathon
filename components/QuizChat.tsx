@@ -31,12 +31,20 @@ export function QuizChat() {
     helperName,
     setHelperName,
     reset,
+    quizCompleted,
+    setQuizCompleted,
   } = useQuizState();
   const { speak, supported } = useSpeech();
 
   const [phase, setPhase] = useState<Phase>("intro");
   const [currentIndex, setCurrentIndex] = useState(0);
   const activeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (quizCompleted) {
+      router.replace("/results");
+    }
+  }, [quizCompleted, router]);
 
   useEffect(() => {
     if (phase !== "questions") return;
@@ -70,6 +78,7 @@ export function QuizChat() {
 
   function advanceQuestion() {
     if (currentIndex >= questions.length - 1) {
+      setQuizCompleted(true);
       router.push("/results");
       return;
     }

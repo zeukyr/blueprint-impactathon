@@ -18,12 +18,15 @@ interface EventCardProps {
   scored: ScoredEvent;
   /** Show the "why this matches" reasons (results view). */
   showReasons?: boolean;
+  /** Distance label when sorted by proximity (e.g. "2.3 km away"). */
+  distanceLabel?: string;
   className?: string;
 }
 
 export function EventCard({
   scored,
   showReasons = false,
+  distanceLabel,
   className,
 }: EventCardProps) {
   const { event, reasons } = scored;
@@ -58,6 +61,7 @@ export function EventCard({
           <dd>
             {event.location}
             {event.attendance === "virtual" ? " (online)" : ""}
+            {distanceLabel ? ` · ${distanceLabel}` : ""}
           </dd>
         </div>
         <div className="flex gap-2">

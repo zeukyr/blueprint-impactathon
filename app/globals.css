@@ -91,37 +91,30 @@ body {
   animation: quiz-fade-in 0.55s ease-out both;
 }
 
-/* Rainbow character bounce */
-@keyframes quiz-bounce {
+/* Rainbow character — subtle drift up/down and side to side */
+@keyframes quiz-float {
   0%,
   100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-.quiz-character-bounce {
-  animation: quiz-bounce 2.5s ease-in-out infinite;
-}
-
-@keyframes quiz-wave {
-  0%,
-  100% {
-    transform: rotate(0deg);
+    transform: translate(0, 0);
   }
   25% {
-    transform: rotate(-12deg);
+    transform: translate(4px, -6px);
+  }
+  50% {
+    transform: translate(-3px, -4px);
   }
   75% {
-    transform: rotate(8deg);
+    transform: translate(3px, -7px);
   }
 }
 
-.quiz-character-wave-left {
-  transform-origin: 18px 58px;
-  animation: quiz-wave 2s ease-in-out infinite;
+.quiz-character-float {
+  animation: quiz-float 5s ease-in-out infinite;
+}
+
+/* Black PNG background blends away on the warm page */
+.quiz-character-img {
+  mix-blend-mode: screen;
 }
 
 .quiz-intro-btn:hover {
@@ -136,8 +129,7 @@ body {
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .quiz-fade-in,
-  .quiz-character-bounce,
-  .quiz-character-wave-left {
+  .quiz-character-float {
     animation: none;
   }
 
