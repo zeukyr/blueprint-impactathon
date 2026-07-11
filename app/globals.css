@@ -11,6 +11,7 @@
   --quiz-border: #1a1a1a;
   --quiz-accent: #4a90e2;
   --quiz-dot-empty: #d4cfc4;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -20,23 +21,13 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1a1814;
-    --foreground: #f5f0e8;
-    --quiz-bg: #1a1814;
-    --quiz-ink: #f5f0e8;
-    --quiz-muted: #a8a095;
-    --quiz-border: #f5f0e8;
-    --quiz-accent: #6ba8f0;
-    --quiz-dot-empty: #3d3830;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* ── Quiz chat styles ── */
@@ -67,18 +58,6 @@ body {
   transform: rotate(45deg);
 }
 
-@media (prefers-color-scheme: dark) {
-  .quiz-bubble::before {
-    background: #252018;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .quiz-bubble {
-    background: #252018;
-  }
-}
-
 .quiz-next-btn {
   background: var(--quiz-accent);
 }
@@ -94,12 +73,6 @@ body {
 .quiz-read-btn {
   background: white;
   border: 2px solid var(--quiz-border);
-}
-
-@media (prefers-color-scheme: dark) {
-  .quiz-read-btn {
-    background: #252018;
-  }
 }
 
 /* Fade-in for new questions */
