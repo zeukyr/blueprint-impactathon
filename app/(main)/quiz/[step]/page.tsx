@@ -104,13 +104,6 @@ export default function QuizStepPage({
           {isLast ? "See my results" : "Next →"}
         </button>
       </div>
-
-      <Link
-        href="/browse"
-        className="text-center text-base font-medium text-emerald-700 underline underline-offset-4"
-      >
-        Skip the rest and browse all opportunities
-      </Link>
     </div>
   );
 }
