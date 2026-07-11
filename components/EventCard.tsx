@@ -3,8 +3,12 @@
  * calendar row (CLAUDE.md §2 UX). Leads with name + details and a clear call to
  * action. Optionally shows why it was recommended, for transparent results.
  */
+"use client";
+
+import { useEffect } from "react";
 import type { AccessibilityFeature, ScoredEvent } from "@/types";
 import { cn } from "@/lib/utils";
+import { logEvent } from "@/analytics/logEvent";
 
 const ACCESS_LABELS: Record<AccessibilityFeature, string> = {
   "wheelchair-accessible": "♿ Wheelchair accessible",
@@ -31,6 +35,15 @@ export function EventCard({
     "en-CA",
     { weekday: "long", month: "long", day: "numeric" }
   );
+
+  // Log impression when card is shown
+  useEffect(() => {
+    logEvent({
+      action: "card_impression",
+      eventId: event.id,
+      orgId: event.organization,
+    });
+  }, [event.id, event.organization]);
 
   return (
     <article
@@ -94,6 +107,15 @@ export function EventCard({
         href={event.cta.url}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => {
+          const ctaType = event.cta.label.toLowerCase().replace(" ", "_");
+          logEvent({
+            action: "cta_click",
+            eventId: event.id,
+            orgId: event.organization,
+            detail: { cta: event.cta.label },
+          });
+        }}
         className="mt-2 inline-flex touch-manipulation items-center justify-center rounded-full bg-emerald-600 px-6 py-4 text-xl font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500"
       >
         {event.cta.label}

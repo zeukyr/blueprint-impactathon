@@ -6,21 +6,47 @@
  * with a clear call to action. Plain browsing lives on its own Browse Events
  * tab, so this page always assumes the quiz was taken.
  */
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { getEvents, getQuestions } from "@/lib/data";
-import { recommendEvents } from "@/lib/scoring";
+import { recommendEvents, answersToTags } from "@/lib/scoring";
 import { EventCard } from "@/components/EventCard";
 import { useQuizState } from "@/hooks/useQuizState";
+import { logEvent } from "@/analytics/logEvent";
 
 export default function ResultsPage() {
   const { answers, postalCode } = useQuizState();
   const [current, setCurrent] = useState(0);
+  const loggedRef = useRef<string>("");
 
   const scored = useMemo(
     () => recommendEvents(getEvents(), getQuestions(), answers, postalCode),
     [answers, postalCode]
   );
+
+  // Log quiz completion exactly once per completed quiz session.
+  // Use a ref to track the last logged quiz state, so refreshes don't re-log.
+  useEffect(() => {
+    if (Object.keys(answers).length > 0) {
+      const answersKey = JSON.stringify(answers);
+      if (loggedRef.current !== answersKey) {
+        const tags = answersToTags(getQuestions(), answers);
+        logEvent({
+          action: "quiz_completion",
+          detail: {
+            interests: tags.interests,
+            ageGroup: tags.ageGroup,
+            cost: tags.cost,
+            activityType: tags.activityType,
+            attendance: tags.attendance,
+            accessibilityFeatures: tags.accessibilityFeatures,
+          },
+          coarseRegion: postalCode || undefined,
+        });
+        loggedRef.current = answersKey;
+      }
+    }
+  }, [answers, postalCode]);
 
   if (scored.length === 0) {
     return (
