@@ -148,7 +148,7 @@ export async function GET(req: Request) {
       }
     }
 
-    const report = buildOrgReport(rows, orgIdParam, from, to, totalOpportunitiesPosted);
+    const report = buildOrgReport(rows, orgId, from, to, totalOpportunitiesPosted);
 
     // Return in requested format
     if (format === "csv") {
