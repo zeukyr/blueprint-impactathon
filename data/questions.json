@@ -194,53 +194,11 @@
         "tags": { "accessibilityFeatures": ["quiet-space", "sensory-friendly"] }
       },
       {
-        "id": "transport",
-        "label": "Getting there",
-        "icon": "🚐",
-        "color": "orange",
-        "tags": { "interests": ["transport"] }
-      },
-      {
         "id": "visual",
         "label": "Visual support",
         "icon": "👁️",
         "color": "purple",
         "tags": { "accessibilityFeatures": ["asl-interpretation"] }
-      }
-    ]
-  },
-  {
-    "id": "remind",
-    "prompt": "How to remind?",
-    "helperPrompt": "How to remind them?",
-    "options": [
-      {
-        "id": "text",
-        "label": "Text",
-        "icon": "📱",
-        "color": "blue",
-        "tags": { "interests": ["text-reminder"] }
-      },
-      {
-        "id": "call",
-        "label": "Call",
-        "icon": "☎️",
-        "color": "green",
-        "tags": { "interests": ["call-reminder"] }
-      },
-      {
-        "id": "support-worker",
-        "label": "Support worker",
-        "icon": "🤝",
-        "color": "orange",
-        "tags": { "accessibilityFeatures": ["support-worker-welcome"] }
-      },
-      {
-        "id": "email",
-        "label": "Email",
-        "icon": "✉️",
-        "color": "pink",
-        "tags": { "interests": ["email-reminder"] }
       }
     ]
   },

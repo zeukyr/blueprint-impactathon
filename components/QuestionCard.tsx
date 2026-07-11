@@ -6,9 +6,21 @@
  * In audio mode the question and each option can be read aloud on demand.
  */
 import { useEffect } from "react";
-import type { Question } from "@/types";
+import type { Question, QuizOption } from "@/types";
 import { cn } from "@/lib/utils";
 import { useSpeech } from "@/hooks/useSpeech";
+
+/**
+ * Every question also offers a low-pressure "Not sure" answer. It carries no
+ * tags, so the scoring in lib/scoring.ts simply skips it — no data changes
+ * needed in questions.json.
+ */
+export const NOT_SURE_OPTION: QuizOption = {
+  id: "not-sure",
+  label: "Not sure",
+  icon: "🤷",
+  tags: {},
+};
 
 interface QuestionCardProps {
   question: Question;
@@ -29,7 +41,9 @@ export function QuestionCard({
   // Read the question aloud when it appears in audio mode.
   useEffect(() => {
     if (!audioMode) return;
-    const optionsText = question.options.map((o) => o.label).join(". ");
+    const optionsText = [...question.options, NOT_SURE_OPTION]
+      .map((o) => o.label)
+      .join(". ");
     speak(`${question.prompt}. Your choices are: ${optionsText}`);
   }, [audioMode, question, speak]);
 
@@ -47,8 +61,9 @@ export function QuestionCard({
         aria-labelledby={`q-${question.id}`}
         className="grid grid-cols-1 gap-4 sm:grid-cols-2"
       >
-        {question.options.map((option) => {
+        {[...question.options, NOT_SURE_OPTION].map((option) => {
           const isSelected = selected === option.id;
+          const isNotSure = option.id === NOT_SURE_OPTION.id;
           return (
             <button
               key={option.id}
@@ -60,15 +75,23 @@ export function QuestionCard({
                 if (audioMode && supported) speak(option.label);
               }}
               className={cn(
-                "flex min-h-40 touch-manipulation flex-col items-center justify-center gap-3 rounded-2xl border-4 p-6 text-center transition-all",
+                "flex touch-manipulation flex-col items-center justify-center gap-3 rounded-2xl border-4 p-6 text-center transition-all",
                 "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500",
+                // "Not sure" reads as a secondary, low-pressure choice: full
+                // width and shorter than the main option cards.
+                isNotSure
+                  ? "min-h-24 flex-row sm:col-span-2"
+                  : "min-h-40",
                 isSelected
                   ? "border-emerald-600 bg-emerald-50"
                   : "border-zinc-300 bg-white hover:border-emerald-400"
               )}
             >
               {option.icon && (
-                <span aria-hidden="true" className="text-5xl">
+                <span
+                  aria-hidden="true"
+                  className={isNotSure ? "text-3xl" : "text-5xl"}
+                >
                   {option.icon}
                 </span>
               )}
